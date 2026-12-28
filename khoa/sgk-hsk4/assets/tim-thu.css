@@ -1,0 +1,203 @@
+/* ===== GIAO DIỆN TÍM (đã duyệt 22/11/2026) =====
+   Nạp SAU giao-dien.css. Gắn cho mọi bài HSK 3–6 (giao diện mới), đi cùng tim-thu.js (tô cấu trúc ngữ pháp).
+   NGUYÊN TẮC
+   1. Chỉ 3 vùng TÍM ĐẬM: thanh đầu trang, băng tiêu đề phần (.bia), đầu hộp chi tiết từ. Chỉ 3 vùng này có chuyển màu.
+   2. Bên dưới: màu PHẲNG – trắng / tím phớt; nhấn bằng VIỀN + CHỮ ĐẬM, không dùng mảng tím đậm.
+   3. Trạng thái "đang chọn" (tab, nút, ô đi nhanh): một màu tím đặc t700, giống nhau ở mọi nơi.
+   4. Vàng = điểm nhấn: câu đang đọc, ghi chú, cấu trúc ngữ pháp, nút bật, số bước. Đúng xanh lá, sai đỏ.
+   5. Chữ: chính #112334, phụ #3c5267 (đủ đậm, không chìm); chữ dịch/pinyin trên nền đậm → màu sáng. */
+
+:root{
+  --t950:#0e263e; --t900:#153351; --t800:#1e4872; --t700:#2a5a8a; --t600:#3d71a5; --t500:#548dc5;
+  --t400:#84afda; --t300:#afceee; --t200:#cce1f6; --t150:#e3effa; --t100:#edf5fc; --t50:#f8fcff;
+  --ink:#112334; --muted:#3c5267;
+  --p:var(--t600); --p2:var(--t500); --p3:var(--t300); --pd:var(--t800);
+  --bg:var(--t150); --bg2:var(--t100); --line:var(--t200); --tint:var(--t50); --tint2:var(--t100);
+  --gold:#e6b54a; --vang-nen:#fff6dc;
+  --chon:var(--t700);                                   /* màu trạng thái đang chọn */
+  --shadow:0 8px 22px -16px rgba(21,51,81,.45);
+  --kc:var(--t600); --ks:var(--t100); --kd:var(--t800);
+}
+body{color:var(--ink);background:var(--t150)}
+#home,#review,#warm,#vocab,#text,#gram,#prac,#apply,#quiz,#sum,#table,#modal,nav button{--kc:var(--t600);--ks:var(--t100);--kd:var(--t800)}
+rt{color:var(--t600)}
+body.l3.vi-on .t3 .t-zh~.t-vi,body.l3.en-on .t3 .t-zh~.t-en{color:var(--muted)}
+.dich-gop{color:var(--muted)}
+footer{color:var(--t700)}
+
+/* =============== VÙNG ĐẬM 1: ĐẦU TRANG =============== */
+header{background:linear-gradient(90deg,var(--t950) 0%,var(--t800) 50%,var(--t700) 100%)}
+.htitle span{opacity:1;color:#d5e9fc}
+nav button::before,nav button.da-xem::after,nav button.on.da-xem::after{display:none!important;content:none!important}
+nav button{color:rgba(255,255,255,.88);font-weight:500;border-radius:10px!important;padding:8px 15px!important;
+  border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+nav button:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#fff}
+nav button.on{background:#fff;color:var(--t900);font-weight:700;border-color:#fff;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,.45),inset 0 -3px 0 var(--gold);transform:none}
+nav button.on :is(.t-vi,.t-en){color:var(--t700)!important}
+nav button.on rt{color:var(--t600)!important}
+.tog button,.hnav a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.tog button.on{background:var(--gold);color:var(--t950)}
+
+/* =============== KHUNG NỘI DUNG (phẳng) =============== */
+main{background:#fff;border:1px solid var(--t200);border-radius:28px;box-shadow:0 24px 50px -40px rgba(14,38,62,.5);
+  margin:22px auto 40px;padding:22px 24px 70px;max-width:1300px}
+
+/* =============== VÙNG ĐẬM 2: BĂNG TIÊU ĐỀ PHẦN =============== */
+.bia{background:linear-gradient(115deg,var(--t700) 0%,var(--t600) 50%,var(--t500) 100%);border:0;border-left:8px solid var(--gold);
+  color:#fff;box-shadow:0 16px 32px -20px rgba(14,38,62,.8)}
+.bia::after{background:#fff;opacity:.07}
+.bia::before{content:"";position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:var(--gold);opacity:.10}
+.bia .bia-ic{background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.bia .bia-buoc{background:var(--gold);color:var(--t950);border:0;font-weight:800}
+.bia h2.sec{color:#fff;font-size:30px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 10px rgba(7,27,46,.45)}
+.bia h2.sec .zh{color:#ffe08a;font-size:.9em}
+.bia p.lead{color:#fff;opacity:.92}
+
+/* =============== BẬC 2 – TIÊU ĐỀ MỤC: tím vừa (nhạt hơn băng tiêu đề), màu phẳng, chữ trắng =============== */
+section.page>h3,section.page h3.gsec{background:var(--t500)!important;color:#fff!important;font-size:20px;font-weight:800;
+  border:0;border-radius:14px;padding:11px 18px;margin:32px 0 14px;box-shadow:0 10px 20px -16px rgba(21,51,81,.7)}
+section.page>h3::before,section.page h3.gsec::before{background:var(--gold)!important;height:24px;width:6px;border-radius:3px}
+section.page>h3 *,section.page h3.gsec *{color:#fff!important}
+section.page>h3 small,section.page h3.gsec small{color:rgba(255,255,255,.85)!important;font-weight:500}
+section.page>h3 rt,section.page h3.gsec rt{color:#d6ebff!important}
+.card>h3{color:var(--t900);font-weight:800;font-size:19px;padding-bottom:8px;border-bottom:2px solid var(--t200);
+  background:linear-gradient(90deg,var(--gold) 0,var(--gold) 64px,transparent 64px) bottom left/100% 3px no-repeat}
+
+/* =============== THANH CÔNG CỤ =============== */
+.muc-nhanh,.player{background:#fff;border:1.5px solid var(--t200);box-shadow:0 6px 16px -14px rgba(21,51,81,.5)}
+.muc-nhanh>b{color:var(--t800)}
+.muc-nhanh .mn{background:var(--t100);color:var(--t800);border-color:var(--t200);font-weight:500}
+.muc-nhanh .mn:hover,.muc-nhanh .mn.dang{background:var(--chon);border-color:var(--chon);color:#fff}
+.muc-nhanh .mn-nut{color:var(--t700)}
+.vfilter input{border:1.5px solid var(--t300);background:#fff;color:var(--ink)}
+.vfilter input:focus{outline:3px solid var(--t200);border-color:var(--t500)}
+
+/* =============== THẺ (trắng, viền tím nhạt) =============== */
+.card,.lesson,.q,.step{background:#fff;border:1px solid var(--t200);box-shadow:var(--shadow)}
+section.page>.card,section.page>.grid>.card{border-top:4px solid var(--t500)}
+.card .card{border-top:1px solid var(--t200);background:var(--t50);box-shadow:none}
+.step{border-left:4px solid var(--t400)}
+.step:hover{border-color:var(--t500);background:var(--t50)}
+.hero{background:var(--t50);border:1.5px solid var(--t200)}
+.hero .ten-dich{color:var(--muted)}
+
+/* thẻ từ vựng */
+.vcard,#vocab .vcard{border:1.5px solid var(--t200);box-shadow:0 6px 16px -12px rgba(21,51,81,.45)}
+.vcard:hover{border-color:var(--t500);transform:translateY(-3px);box-shadow:0 14px 26px -14px rgba(21,51,81,.55)}
+.vcard .n{background:var(--t600);color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;font-size:11.5px}
+.vcard .w,#vocab .vcard .w{color:var(--t900);font-weight:700}
+.vcard .py{color:var(--t600);font-weight:600}
+.vcard .m{color:var(--muted);font-weight:500}
+
+/* tab 课文1 / 课文2 */
+.ptab{border-color:var(--t200);color:var(--t800);font-weight:600}
+.ptab:hover{border-color:var(--t400);background:var(--t50)}
+.ptab.on{background:var(--chon);border-color:var(--chon);color:#fff}
+
+/* bảng: đầu bảng tím phớt, chữ đậm */
+table.t{border-radius:12px;overflow:hidden;border:1px solid var(--t200)}
+table.t th{background:var(--t100);color:var(--t900);font-weight:700;border-bottom:2px solid var(--t300)}
+table.t th :is(.t-vi,.t-en){color:var(--muted)!important}
+table.t tr:nth-child(even) td{background:var(--t50)}
+/* bảng so sánh: cột đầu (tiêu chí 语境, 语气色彩…) chữ Hán đậm */
+table.cmpt td:first-child{color:var(--t900);font-weight:700;white-space:nowrap}
+table.cmpt td:first-child :is(.t-vi,.t-en){font-weight:500;color:var(--muted)}
+
+/* Chữ có pinyin được bọc <ruby>; trình duyệt không xuống dòng giữa các <ruby> nên câu dài đẩy bảng tràn ra ngoài.
+   - Tắt pinyin: cho <ruby> chảy như chữ thường → tự xuống dòng.
+   - Bật pinyin: khung chứa bảng cuộn ngang thay vì che mất. */
+body:not(.py-on) main ruby,body:not(.py-on) #modal .mbody ruby{display:inline}
+:is(details.gsub .gin,.card,.tv-khoi,.gbody):has(>table.t){overflow-x:auto}
+
+/* nút */
+.btn{background:var(--t600)}
+.btn:hover{background:var(--chon)}
+.btn.ghost{background:#fff;color:var(--t700);border-color:var(--t300);font-weight:600}
+.btn.ghost:hover{background:var(--t100);border-color:var(--t500)}
+.opt{border-color:var(--t300);color:var(--ink)}
+.opt:hover{border-color:var(--t600);background:var(--t50)}
+.ico{color:var(--t700)}
+
+/* ô, nhãn bên trong */
+.tag{background:var(--t100);color:var(--t800);border:1px solid var(--t200)}
+.chip{border-color:var(--t200)}
+.hint{background:var(--t50);border-color:var(--t300);color:var(--ink)}
+.tips,.pgram .tips{background:var(--t50);border:1px solid var(--t200);border-left:4px solid var(--t500)}
+.vt{opacity:1;color:var(--t700);border-color:var(--t300)}
+
+/* =============== ĐIỂM NHẤN VÀNG =============== */
+.note,.gram{background:#fff8e6;border-left-color:var(--gold);color:var(--ink)}
+.sent.cur{background:var(--vang-nen);box-shadow:0 0 0 2px var(--gold),0 8px 18px -10px rgba(230,181,74,.8)}
+.secsum{background:#fffaf0!important}
+
+/* =============== BẬC 3 – TỪNG ĐIỂM NGỮ PHÁP: đầu khối tím nhạt (phẳng), thân trắng =============== */
+details.gblock{background:#fff;border:1.5px solid var(--t300);border-left:6px solid var(--t500);box-shadow:var(--shadow);transition:border-color .2s}
+details.gblock:hover{border-color:var(--t400);border-left-color:var(--t600)}
+details.gblock>summary{background:#ddecfa!important;color:var(--t900)}
+details.gblock>summary *{color:var(--t900)!important}
+details.gblock>summary .gz{color:var(--t800)!important}
+details.gblock>summary .tag{background:var(--chon)!important;border:0!important}
+details.gblock>summary .tag,details.gblock>summary .tag *{color:#fff!important}
+details.gblock>summary :is(.t-vi,.t-en){color:var(--muted)!important}
+details.gblock>summary rt{color:var(--t500)!important}
+details.gblock>summary .tag rt{color:#d6ebff!important}
+details.gblock>summary .tag :is(.t-vi,.t-en){color:rgba(255,255,255,.85)!important}
+details.gblock>summary::after{background:#fff!important;color:var(--t700)!important}
+details.gblock[open]{border-color:var(--t300);border-left-color:var(--gold)}
+details.gblock[open]>summary{background:#c4dcf4!important;border-bottom:1px solid var(--t300)}
+details.gblock[open]>summary::after{background:var(--chon)!important;color:#fff!important}
+details.gblock .gbody{background:#fff}
+.np-tab{background:#fff;border-bottom:2px solid var(--t200)}
+.np-tab button{color:var(--t800)}
+.np-tab button:hover{background:var(--t100);color:var(--t900)}
+.np-tab button.dang{background:var(--chon);border-color:var(--chon)}
+details.gsub{border-color:var(--t200)}
+/* cấu trúc ngữ pháp của từng điểm (tim-thu.js gắn .np-hl) */
+#gram .gbody .np-hl{background:linear-gradient(transparent 6%,#fff0bf 6%,#fff0bf 96%,transparent 96%);
+  color:var(--t900);font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#gram .gbody .warn .np-hl{color:inherit}
+#gram .gbody .np-hl rt{color:var(--t600);font-weight:500}
+/* từ loại / thành phần câu trong công thức (动词, 名词, 主语…) – nền tím nhạt (tim-thu.js gắn .ct-slot) */
+#gram .gbody .bank span.ct-slot,#gram .gbody span.ct-slot{display:inline;background:var(--t150);color:var(--t700);
+  border:1px solid var(--t300)!important;border-radius:6px;padding:0 5px;margin:0 1px;font-weight:600;box-shadow:none;min-width:0;cursor:inherit}
+#gram .gbody span.ct-slot ruby{color:var(--t700)}
+
+/* =============== VÙNG ĐẬM 3: HỘP CHI TIẾT TỪ =============== */
+#modal .mbox{border:1.5px solid var(--t300);box-shadow:0 40px 80px -30px rgba(14,38,62,.7)}
+#modal .mhead{background:linear-gradient(120deg,var(--t950) 0%,var(--t800) 45%,var(--t600) 100%);color:#fff}
+#modal .mhead .w{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+#modal .mhead .py{color:#ffe08a}
+#modal .mhead .py .ico{color:var(--t800)}
+#modal .mhead .vi+div{background:var(--gold);color:var(--t950)!important;font-weight:700}
+#modal .mhead .vi+div *{color:var(--t950)!important}
+#modal .mhead .x{background:rgba(255,255,255,.16);color:#fff}
+#modal .mtabs{background:#fff;border-bottom:1px solid var(--t200)}
+#modal .mtabs button{background:#fff;border:1.5px solid var(--t200);color:var(--t800);font-weight:600}
+#modal .mtabs button:hover{border-color:var(--t400);background:var(--t50)}
+#modal .mtabs button.on{background:var(--chon);border-color:var(--chon);color:#fff}
+#modal .mbody{background:var(--t50)}
+#modal .tv-khoi,#modal .chbox,#modal .mbody>details.gsub{background:#fff;border:1px solid var(--t200);box-shadow:0 4px 12px -8px rgba(21,51,81,.3)}
+#modal .tv-khoi>.lab:first-child{color:var(--t800);border-bottom-color:var(--t200);font-weight:800}
+#modal .tv-khoi>.lab:first-child::before{background:var(--t600)}
+#modal .ex{border-left-color:var(--t400);background:var(--t50)}
+#modal .ex .z{color:var(--t950)}
+#modal .cn{background:var(--t100);color:var(--t900)}
+#modal .arrow{background:var(--t100);color:var(--muted)}
+#modal .chbox .c{border-color:var(--t300);color:var(--t700)}
+#modal .concl,#modal .concl *{color:var(--t800)!important;font-weight:700}
+.synex{border-color:var(--t300)!important;background:var(--t50)}
+#modal .mnav{background:#fff;border-top:1px solid var(--t200)}
+#modal .mnav .btn.ghost,#modal .mnav button{border-color:var(--t300);color:var(--t800)}
+
+/* =============== CHỮ DỊCH + PINYIN TRÊN NỀN ĐẬM / Ô ĐANG CHỌN → màu sáng =============== */
+:is(header,.bia,#modal .mhead,.ptab.on,.btn:not(.ghost),#modal .mtabs button.on,.np-tab button.dang,.muc-nhanh .mn.dang,.tog button)
+  :is(.t-vi,.t-en,.dg-vi,.dg-en,.dich-gop){color:rgba(255,255,255,.92)!important;opacity:1!important}
+:is(header,.bia,#modal .mhead,.ptab.on,.btn:not(.ghost),#modal .mtabs button.on,.np-tab button.dang,.muc-nhanh .mn.dang) rt{color:#d6ebff!important;opacity:1!important}
+nav button.on :is(.t-vi,.t-en){color:var(--t700)!important}
+nav button.on rt{color:var(--t600)!important}
+.bia h2.sec :is(.t-vi,.t-en){color:#fff!important;opacity:.9!important}
+
+@media (max-width:700px){
+  main{border-radius:18px;margin:12px 8px 30px;padding:14px 12px 60px}
+}

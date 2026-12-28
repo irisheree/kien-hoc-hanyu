@@ -1,0 +1,196 @@
+/* GÓC ÔN TẬP – Kiến Học Tập. Mọi lớp đều nằm trong #on-tap-goc (hộp trò chơi #ot-hop cũng nằm trong đó) để không đè kht.css. */
+#on-tap-goc{--ot-tint:var(--tint,#f5faff);--ot-ok-bg:#e3f4ec;--ot-bad-bg:#fbe6ea}
+#on-tap-goc .zh{font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
+#on-tap-goc .py{font-family:Inter,system-ui,sans-serif;color:var(--muted)}
+#on-tap-goc .mo{color:var(--muted)}
+#on-tap-goc .the{background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+#on-tap-goc h2.td{font-size:22px;margin:0 0 4px;color:var(--pd)}
+#on-tap-goc .goi{color:var(--muted);margin:0 0 18px;font-size:15px}
+#on-tap-goc h3.nhom{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
+#on-tap-goc .dang-tai{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px;color:var(--muted)}
+#on-tap-goc .dang-tai::before{content:"";width:18px;height:18px;border:3px solid var(--p3);border-top-color:var(--p);border-radius:50%;animation:otXoay .8s linear infinite}
+@keyframes otXoay{to{transform:rotate(360deg)}}
+#on-tap-goc .thanh{display:block;height:7px;border-radius:9px;background:var(--bg2);overflow:hidden;margin:0}
+#on-tap-goc .thanh i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p2),var(--p))}
+#on-tap-goc .trong{color:var(--muted);font-size:14px;padding:6px 0;text-align:left}
+#on-tap-goc .kien{position:relative;display:inline-block;line-height:1;flex:none}
+#on-tap-goc .kien i{position:absolute;right:-.25em;top:-.2em;font-style:normal;font-size:.45em}
+#on-tap-goc .lk{border:0;background:none;padding:0;color:var(--p);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
+#on-tap-goc .game a{color:var(--p)}
+
+/* Lưới thẻ */
+#on-tap-goc .ot-luoi{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+#on-tap-goc .thach{padding:20px;display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#fff8ec,#fff)}
+#on-tap-goc .thach b{font-size:19px}
+#on-tap-goc .sai-the{display:block;background:linear-gradient(120deg,#fdf0f2,#fff)}
+#on-tap-goc .kho-the{background:linear-gradient(120deg,#fff8e1,#fff);margin-top:14px;align-items:flex-start}
+#on-tap-goc .kho-tu-the{background:linear-gradient(120deg,var(--tint2,#edf5fd),#fff);margin-top:14px;align-items:flex-start}
+#on-tap-goc .cau-dich-the{background:linear-gradient(120deg,#e8f1fd,#fff);margin-top:14px;align-items:flex-start}
+#on-tap-goc .sai-dong{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+#on-tap-goc .sai-dong:first-child{border-top:0}
+#on-tap-goc .sai-dong small{display:block;color:var(--muted);font-size:12px}
+#on-tap-goc .gm-nn{display:flex;gap:14px;align-items:center;width:100%;margin:14px 0 4px;cursor:pointer;font:inherit;color:inherit;background:linear-gradient(120deg,var(--bg2),#fff);border:1px solid var(--line)}
+#on-tap-goc .gm-nn:hover{border-color:var(--p3)}
+#on-tap-goc .game-luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#on-tap-goc .game{padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;font:inherit;color:inherit}
+#on-tap-goc button.game:hover{border-color:var(--p2)}
+#on-tap-goc .game .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;background:var(--bg2);font-weight:700;color:var(--pd)}
+#on-tap-goc .game b{color:var(--ink)}
+#on-tap-goc .game small{display:block;color:var(--muted);font-size:12px}
+#on-tap-goc .game.khoa{opacity:.7;cursor:default;background:var(--ot-tint);box-shadow:none}
+#on-tap-goc .trong-hop{display:flex;gap:18px;align-items:center;padding:22px;background:var(--ot-tint)}
+#on-tap-goc .da-hoc-tay{margin-top:14px;padding:14px 18px;box-shadow:none}
+#on-tap-goc .da-hoc-tay summary{cursor:pointer;font-weight:700;color:var(--pd)}
+#on-tap-goc .dh-ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#on-tap-goc .dh-ds .nut{min-width:40px}
+#on-tap-goc .tab-cap{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#on-tap-goc .tab-cap button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+#on-tap-goc .tab-cap button:hover{border-color:var(--p2)}
+#on-tap-goc .tab-cap button.dang{background:var(--p);border-color:var(--p);color:#fff}
+
+/* Hộp trò chơi */
+#on-tap-goc #ot-hop{border:0;border-radius:20px;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(var(--shrgb),.3)}
+#on-tap-goc #ot-hop::backdrop{background:rgba(19,40,70,.45)}
+#on-tap-goc #ot-hop-nd{padding:20px}
+#on-tap-goc .hop-dau{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+#on-tap-goc .hop-dau h3{margin:0;font-size:19px;color:var(--pd)}
+#on-tap-goc .hop-dau .x{margin-left:auto;flex:none}
+#on-tap-goc .qz-dau{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#on-tap-goc .qz-dau .thanh{flex:1}
+#on-tap-goc .qz-hoi{text-align:center;padding:16px 8px 20px}
+#on-tap-goc .qz-hoi .zh{font-size:44px;font-weight:700;color:var(--pd)}
+#on-tap-goc .qz-hoi .vi{font-size:24px;font-weight:700}
+#on-tap-goc .qz-chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#on-tap-goc .qz-chon button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 10px;font:600 17px "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:64px}
+#on-tap-goc .qz-chon button .zh{font-size:24px}
+#on-tap-goc .qz-chon button small{display:block;font-weight:500;color:var(--muted);font-size:13px;font-family:Inter,system-ui,sans-serif}
+#on-tap-goc .qz-chon button:hover{border-color:var(--p3)}
+#on-tap-goc .qz-chon button.dung{border-color:var(--ok);background:var(--ot-ok-bg)}
+#on-tap-goc .qz-chon button.sai{border-color:var(--bad);background:var(--ot-bad-bg)}
+#on-tap-goc .qz-chon .gm-dung{border-color:#bfe3cf}
+#on-tap-goc .qz-chon .gm-sai{border-color:#f1c4cd}
+#on-tap-goc .qz-ket{text-align:center;padding:10px}
+#on-tap-goc .qz-ket b{font-size:44px;color:var(--pd)}
+#on-tap-goc .gm-chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#on-tap-goc .gm-chon .game{box-shadow:none}
+#on-tap-goc .gm-chon .game[disabled]{opacity:.5;cursor:default}
+#on-tap-goc .gm-nhom{margin:14px 0 8px;font-size:15px;color:var(--pd)}
+#on-tap-goc .gm-noi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#on-tap-goc .gm-noi>div{display:flex;flex-direction:column;gap:8px}
+#on-tap-goc .gm-o{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 8px;font:600 15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;min-height:52px;color:var(--ink);transition:transform .1s}
+#on-tap-goc .gm-o.zh{font-family:"Noto Sans SC",sans-serif;font-size:22px;color:var(--pd)}
+#on-tap-goc .gm-o:hover{border-color:var(--p3)}
+#on-tap-goc .gm-o.dang{border-color:var(--p);background:var(--bg2);transform:scale(1.03)}
+#on-tap-goc .gm-o.sai{border-color:var(--bad);background:var(--ot-bad-bg);animation:otLac .3s}
+#on-tap-goc .gm-o.xong{border-color:var(--ok);background:var(--ot-ok-bg);opacity:.45;cursor:default}
+#on-tap-goc .gm-o[disabled]{opacity:.35;cursor:default}
+@keyframes otLac{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#on-tap-goc .gm-loa{font-size:34px;width:84px;height:84px;border-radius:50%;padding:0}
+#on-tap-goc .gm-ghep{display:flex;justify-content:center;gap:8px;margin-top:14px}
+#on-tap-goc .gm-khe{width:54px;height:58px;border-radius:12px;border:2px dashed var(--p3);display:grid;place-items:center;font:700 28px/1 "Noto Sans SC",sans-serif;color:var(--pd);background:var(--card)}
+#on-tap-goc .gm-khe.co{border-style:solid}
+#on-tap-goc .gm-ghep.dung .gm-khe{border-color:var(--ok);background:var(--ot-ok-bg)}
+#on-tap-goc .gm-ghep.sai .gm-khe{border-color:var(--bad);background:var(--ot-bad-bg)}
+#on-tap-goc .gm-chu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#on-tap-goc .gm-chu .gm-o{width:60px;min-height:60px}
+#on-tap-goc .gm-cau{font-size:24px;line-height:1.6;font-weight:600;color:var(--ink);margin:8px 0 0}
+#on-tap-goc .gm-nguon{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+#on-tap-goc .gm-goiy{margin-top:10px;font-size:14px;color:var(--muted)}
+#on-tap-goc .gm-goiy summary{cursor:pointer;color:var(--p)}
+#on-tap-goc .gm-giai{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.55;background:var(--ot-ok-bg)}
+#on-tap-goc .gm-giai.sai{background:var(--ot-bad-bg)}
+#on-tap-goc .gm-giai .zh{font-size:18px}
+#on-tap-goc .gm-xep{min-height:62px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;border:2px dashed var(--p3);border-radius:14px;background:var(--card)}
+#on-tap-goc .gm-xep.dung{border:2px solid var(--ok);background:var(--ot-ok-bg)}
+#on-tap-goc .gm-xep.sai{border:2px solid var(--bad);background:var(--ot-bad-bg)}
+#on-tap-goc .gm-o.gm-manh{width:auto;min-height:48px;padding:8px 12px;font-size:20px}
+#on-tap-goc .gm-nhan{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+#on-tap-goc .tu-ds{display:grid;gap:6px}
+#on-tap-goc .tu-dong{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--ot-tint);border:1px solid var(--line);color:inherit}
+#on-tap-goc .tu-dong .zh{font-size:24px;min-width:52px;color:var(--pd)}
+#on-tap-goc .tu-dong .g{flex:1;display:flex;flex-direction:column;min-width:0}
+#on-tap-goc .tu-dong .g small{font-size:12px;color:var(--muted)}
+#on-tap-goc .tu-dong .g>span{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+#on-tap-goc .nut-loa,#on-tap-goc .nut-sao{border:0;background:var(--card);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;flex:none;box-shadow:0 1px 4px rgba(var(--shrgb),.15)}
+#on-tap-goc .nut-sao{color:#c9a227}
+#on-tap-goc .nut-sao.co{background:#fff6d6}
+#on-tap-goc .qz-dau .nut-sao{width:32px;height:32px;font-size:16px}
+.ot-tb{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:2147483000;background:var(--pd,#134f93);color:#fff;padding:10px 18px;border-radius:12px;font:600 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 6px 24px rgba(19,79,147,.3);max-width:calc(100% - 32px)}
+
+@media (max-width:760px){
+  #on-tap-goc .ot-luoi{grid-template-columns:1fr}
+  #on-tap-goc .game-luoi{grid-template-columns:1fr}
+  #on-tap-goc .thach{padding:16px}
+  #on-tap-goc .qz-hoi .zh{font-size:36px}
+}
+@media (max-width:560px){
+  #on-tap-goc .gm-chon{grid-template-columns:1fr}
+  #on-tap-goc .gm-cau{font-size:20px}
+  #on-tap-goc .gm-o.gm-manh{font-size:18px;padding:6px 10px}
+  #on-tap-goc .tu-dong .zh{font-size:21px;min-width:44px}
+  #on-tap-goc #ot-hop-nd{padding:16px}
+  #on-tap-goc .qz-chon button{font-size:15px;padding:12px 8px}
+}
+
+/* ===== Bố cục mới (12/2026): hero + ô ôn nhanh + ôn câu theo bài + ôn câu ngữ pháp ===== */
+#on-tap-goc .ot-hero{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;padding:22px 22px 18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#1f6fbf 0%,#4a92d8 60%,#7fb6ea 100%);box-shadow:0 10px 30px rgba(19,79,147,.22);margin:0 0 8px;position:relative;overflow:hidden}
+#on-tap-goc .ot-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+#on-tap-goc .ot-hero h2{margin:0 0 4px;font-size:24px;color:#fff}
+#on-tap-goc .ot-hero p{margin:0;font-size:14px;opacity:.92;max-width:460px}
+#on-tap-goc .ot-chip{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+#on-tap-goc .ot-chip span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+#on-tap-goc h3.ot-muc{font-size:18px;color:var(--pd);margin:26px 0 6px;display:flex;align-items:center;gap:8px}
+#on-tap-goc .ot-goi{color:var(--muted);font-size:14px;margin:0 0 12px}
+#on-tap-goc .ot-goi.nho{font-size:13px;margin:0 0 10px}
+#on-tap-goc .ot-luoi-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#on-tap-goc .ot-o{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+#on-tap-goc .ot-o::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--o-mau,var(--p))}
+#on-tap-goc .ot-o-dau{display:flex;align-items:center;gap:8px}
+#on-tap-goc .ot-o-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--o-nen,var(--tint2));flex:none}
+#on-tap-goc .ot-o-nhan{font-size:13px;font-weight:700;color:var(--muted)}
+#on-tap-goc .ot-o-so{font-size:20px;color:var(--ink);margin-top:2px}
+#on-tap-goc .ot-o p{margin:0;font-size:13px;color:var(--muted);flex:1}
+#on-tap-goc .ot-o-nut{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#on-tap-goc .ot-o-nut:empty{display:none}
+#on-tap-goc .o-thach{--o-mau:#f2a93b;--o-nen:#fff3dc}
+#on-tap-goc .o-kho{--o-mau:#f5c242;--o-nen:#fff8e1}
+#on-tap-goc .o-dich{--o-mau:#1f6fbf;--o-nen:#e3effc}
+#on-tap-goc .o-sai{--o-mau:#d0465a;--o-nen:#fdecef}
+#on-tap-goc .o-nn{--o-mau:#7a8fd6;--o-nen:#eef0fb}
+#on-tap-goc .o-khotu{--o-mau:#2f9e6b;--o-nen:#e3f4ec}
+#on-tap-goc .tab-cap button.dang{background:var(--p);border-color:var(--p);color:#fff}
+#on-tap-goc .ot-bai-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#on-tap-goc .ot-bai{min-width:0;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:.15s}
+#on-tap-goc .ot-bai:hover{border-color:var(--p2);transform:translateY(-1px);box-shadow:var(--shadow)}
+#on-tap-goc .ot-bai .so{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--pd);background:var(--bg2)}
+#on-tap-goc .ot-bai.da .so{background:var(--p);color:#fff}
+#on-tap-goc .ot-bai .t{display:flex;flex-direction:column;min-width:0;flex:1}
+#on-tap-goc .ot-bai .t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#on-tap-goc .ot-bai .t small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#on-tap-goc .ot-bai .dau{color:var(--ok);font-weight:800}
+#on-tap-goc .ot-np-dau{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+#on-tap-goc .ot-np-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#on-tap-goc .ot-np{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--p3);background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+#on-tap-goc .ot-np:hover{border-left-color:var(--p);background:var(--tint)}
+#on-tap-goc .ot-np.da{border-left-color:var(--ok)}
+#on-tap-goc .ot-np b{font-size:14px;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
+#on-tap-goc .ot-np small{font-size:12px;color:var(--muted)}
+#on-tap-goc .da-hoc-tay{margin-top:24px}
+@media (max-width:560px){
+  #on-tap-goc .ot-luoi-o{grid-template-columns:1fr 1fr;gap:10px}
+  #on-tap-goc .ot-o{padding:12px}
+  #on-tap-goc .ot-o-so{font-size:17px}
+  #on-tap-goc .ot-o p{display:none}
+  #on-tap-goc .ot-bai-luoi{grid-template-columns:1fr}
+  #on-tap-goc .ot-np-ds{grid-template-columns:1fr 1fr}
+}
+
+#on-tap-goc .o-yeu{--o-mau:#9a4fbf;--o-nen:#f3e8fa}
+#on-tap-goc .o-sai2{--o-mau:#c77a12;--o-nen:#fff1d6}
+#on-tap-goc .sh-ds{display:flex;flex-direction:column;gap:8px}
+#on-tap-goc .sh-o{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+#on-tap-goc .sh-o>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#on-tap-goc .sh-o b{font-size:15px}
+#on-tap-goc .sh-o small{font-size:12px;color:var(--muted)}
+#on-tap-goc .sh-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--tint2);flex:none}
+#on-tap-goc .sh-ok{color:var(--ok);font-weight:800;font-size:18px;padding:0 8px}

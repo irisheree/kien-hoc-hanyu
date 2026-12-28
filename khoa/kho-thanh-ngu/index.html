@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh">
+<head><script src="/kien-hoc-hanyu/cau-hinh.js"></script><script src="/kien-hoc-hanyu/kht.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成语 · Kho HSK 3.0 · Kiến Học Tập</title>
+<link rel="icon" href="assets/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1796029732">
+<link rel="stylesheet" href="assets/theme.css?v=1796029732">
+<link rel="stylesheet" href="assets/thanh-ngu.css?v=1796029732">
+<style>
+.bai{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.bai:hover{border-color:var(--p)}
+.bai .n{width:46px;height:46px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.bai b{font-family:var(--zh);font-size:19px;color:var(--pd)}
+.bai small{display:block;font-family:var(--zh);color:var(--muted)}
+.tc-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tc-ds a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.tc-ds a b{font-family:var(--zh);font-size:18px;color:var(--pd);display:block}
+.tc-ds a small{color:var(--muted);font-family:var(--zh)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <img src="assets/logo.jpg" alt="Kiến Học Tập">
+    <div class="htitle"><b>成语 · Kho HSK 3.0</b><span>Kiến Học Tập</span></div>
+    <div class="tog"><button id="tfs" title="全屏">⛶</button></div>
+  </div>
+  <nav></nav>
+</header>
+<main></main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<footer>© Kiến Học Tập · 成语 · 内容来自《汉语成语词典》，分级依据《国际中文教育中文水平等级标准》</footer>
+<script src="assets/mimi.js?v=1796029732"></script>
+<script>
+(function () {
+  var ML = [{"num": 1, "dir": "bai-01", "title_zh": "HSK二—六级成语", "nhom": "hsk", "cy": ["一路平安", "一路顺风", "五颜六色", "酸甜苦辣", "一模一样", "意想不到", "自言自语"]}, {"num": 2, "dir": "bai-02", "title_zh": "HSK七—九级成语（一）", "nhom": "hsk", "cy": ["挨家挨户", "爱不释手", "爱理不理", "半途而废", "半信半疑", "半真半假", "暴风骤雨", "悲欢离合", "比比皆是", "必不可少", "变幻莫测", "别具匠心", "彬彬有礼", "不亦乐乎", "不翼而飞", "不正之风", "不耻下问", "不辞而别", "不得而知", "不假思索"]}, {"num": 3, "dir": "bai-03", "title_zh": "HSK七—九级成语（二）", "nhom": "hsk", "cy": ["不可避免", "不可思议", "不了了之", "不同寻常", "不为人知", "不相上下", "不以为然", "不由自主", "不约而同", "不知不觉", "层出不穷", "成千上万", "成群结队", "诚心诚意", "乘人之危", "吃喝玩乐", "持之以恒", "愁眉苦脸", "出口成章", "出人意料"]}, {"num": 4, "dir": "bai-04", "title_zh": "HSK七—九级成语（三）", "nhom": "hsk", "cy": ["触目惊心", "川流不息", "垂头丧气", "此起彼伏", "从容不迫", "粗心大意", "措手不及", "错综复杂", "大包大揽", "大吃一惊", "大公无私", "大街小巷", "大惊小怪", "大名鼎鼎", "大模大样", "大同小异", "大有可为", "当务之急", "当之无愧", "得不偿失"]}, {"num": 5, "dir": "bai-05", "title_zh": "HSK七—九级成语（四）", "nhom": "hsk", "cy": ["得天独厚", "得意扬扬", "东奔西走", "东张西望", "独立自主", "独一无二", "多劳多得", "耳目一新", "耳熟能详", "耳闻目睹", "发愤图强", "发扬光大", "翻来覆去", "翻天覆地", "废寝忘食", "沸沸扬扬", "丰富多彩", "风餐露宿", "风和日丽", "峰回路转"]}, {"num": 6, "dir": "bai-06", "title_zh": "HSK七—九级成语（五）", "nhom": "hsk", "cy": ["改邪归正", "格格不入", "各奔前程", "各式各样", "根深蒂固", "供不应求", "沽名钓誉", "孤陋寡闻", "古今中外", "顾全大局", "光明磊落", "归根到底", "骇人听闻", "毫不犹豫", "合情合理", "和平共处", "鹤立鸡群", "横七竖八", "哄堂大笑", "后顾之忧"]}, {"num": 7, "dir": "bai-07", "title_zh": "HSK七—九级成语（六）", "nhom": "hsk", "cy": ["呼风唤雨", "忽高忽低", "胡思乱想", "化险为夷", "画龙点睛", "画蛇添足", "欢声笑语", "恍然大悟", "绘声绘色", "或多或少", "记忆犹新", "家喻户晓", "坚持不懈", "艰苦奋斗", "见钱眼开", "见仁见智", "见义勇为", "交头接耳", "接二连三", "节衣缩食"]}, {"num": 8, "dir": "bai-08", "title_zh": "HSK七—九级成语（七）", "nhom": "hsk", "cy": ["截然不同", "竭尽全力", "津津有味", "经久不息", "惊慌失措", "惊天动地", "惊心动魄", "兢兢业业", "精打细算", "精疲力竭", "精益求精", "敬而远之", "居高临下", "举世闻名", "举世无双", "举世瞩目", "举一反三", "聚精会神", "开天辟地", "可乘之机"]}, {"num": 9, "dir": "bai-09", "title_zh": "HSK七—九级成语（八）", "nhom": "hsk", "cy": ["可歌可泣", "可想而知", "刻舟求剑", "扣人心弦", "哭笑不得", "夸夸其谈", "来龙去脉", "冷酷无情", "理所当然", "理直气壮", "力不从心", "力所能及", "连滚带爬", "恋恋不舍", "寥寥无几", "灵机一动", "乱七八糟", "络绎不绝", "没完没了", "眉开眼笑"]}, {"num": 10, "dir": "bai-10", "title_zh": "HSK七—九级成语（九）", "nhom": "hsk", "cy": ["美中不足", "门当户对", "迷惑不解", "密不可分", "面红耳赤", "面面俱到", "面目全非", "名副其实", "莫名其妙", "默默无闻", "目不转睛", "目瞪口呆", "目中无人", "耐人寻味", "难得一见", "难以置信", "恼羞成怒", "念念不忘", "弄虚作假", "鹏程万里"]}, {"num": 11, "dir": "bai-11", "title_zh": "HSK七—九级成语（十）", "nhom": "hsk", "cy": ["疲惫不堪", "萍水相逢", "迫不及待", "扑面而来", "七嘴八舌", "齐心协力", "奇花异草", "岂有此理", "恰到好处", "恰如其分", "千变万化", "千方百计", "千家万户", "千军万马", "千钧一发", "前赴后继", "前所未有", "前无古人", "前仰后合", "潜移默化"]}, {"num": 12, "dir": "bai-12", "title_zh": "HSK七—九级成语（十一）", "nhom": "hsk", "cy": ["亲朋好友", "轻而易举", "倾家荡产", "情不自禁", "取而代之", "全力以赴", "全心全意", "忍饥挨饿", "任人宰割", "日复一日", "日新月异", "容光焕发", "如愿以偿", "如醉如痴", "三番五次", "身不由己", "深入人心", "盛气凌人", "时好时坏", "实话实说"]}, {"num": 13, "dir": "bai-13", "title_zh": "HSK七—九级成语（十二）", "nhom": "hsk", "cy": ["实事求是", "史无前例", "势不可当", "守株待兔", "水落石出", "水涨船高", "顺理成章", "顺其自然", "司空见惯", "思前想后", "死心塌地", "四面八方", "似曾相识", "似是而非", "素不相识", "随处可见", "随时随地", "随心所欲", "损人利己", "所作所为"]}, {"num": 14, "dir": "bai-14", "title_zh": "HSK七—九级成语（十三）", "nhom": "hsk", "cy": ["滔滔不绝", "讨价还价", "提心吊胆", "天长地久", "天经地义", "同舟共济", "头头是道", "突如其来", "土生土长", "脱口而出", "脱颖而出", "万古长青", "万无一失", "亡羊补牢", "微不足道", "无恶不作", "无关紧要", "无话可说", "无济于事", "无家可归"]}, {"num": 15, "dir": "bai-15", "title_zh": "HSK七—九级成语（十四）", "nhom": "hsk", "cy": ["无精打采", "无可奉告", "无可厚非", "无可奈何", "无论如何", "无能为力", "无情无义", "无所事事", "无所作为", "无微不至", "无忧无虑", "无足轻重", "五花八门", "息息相关", "熙熙攘攘", "喜出望外", "喜怒哀乐", "显而易见", "相辅相成", "相提并论"]}, {"num": 16, "dir": "bai-16", "title_zh": "HSK七—九级成语（十五）", "nhom": "hsk", "cy": ["相依为命", "想方设法", "小心翼翼", "心安理得", "心急如焚", "心灵手巧", "心想事成", "欣欣向荣", "新陈代谢", "形形色色", "形影不离", "兴高采烈", "胸有成竹", "袖手旁观", "雪上加霜", "循序渐进", "鸦雀无声", "摇摇欲坠", "夜以继日", "衣食住行"]}, {"num": 17, "dir": "bai-17", "title_zh": "HSK七—九级成语（十六）", "nhom": "hsk", "cy": ["依依不舍", "一动不动", "一概而论", "一技之长", "一目了然", "一事无成", "怡然自得", "以身作则", "一长一短", "一成不变", "一筹莫展", "一帆风顺", "一干二净", "一鼓作气", "一举一动", "一毛不拔", "一年到头", "一如既往", "一声不吭", "一塌糊涂"]}, {"num": 18, "dir": "bai-18", "title_zh": "HSK七—九级成语（十七）", "nhom": "hsk", "cy": ["一天到晚", "一无所有", "一无所知", "一心一意", "一言不发", "一言一行", "一应俱全", "异口同声", "异想天开", "抑扬顿挫", "因人而异", "引经据典", "引人入胜", "引人注目", "应有尽有", "勇往直前", "犹豫不决", "有的放矢", "有口无心", "有声有色"]}, {"num": 19, "dir": "bai-19", "title_zh": "HSK七—九级成语（十八）", "nhom": "hsk", "cy": ["有朝一日", "愚公移山", "与日俱增", "与时俱进", "与众不同", "愈演愈烈", "原汁原味", "源源不断", "远近闻名", "约定俗成", "杂乱无章", "赞不绝口", "赞叹不已", "斩草除根", "张灯结彩", "朝气蓬勃", "朝三暮四", "朝夕相处", "针锋相对", "争分夺秒"]}, {"num": 20, "dir": "bai-20", "title_zh": "HSK七—九级成语（十九）", "nhom": "hsk", "cy": ["争先恐后", "指手画脚", "至关重要", "众所周知", "众志成城", "重中之重", "诸如此类", "自力更生", "自强不息", "自然而然", "自始至终", "自私自利", "自相矛盾", "自以为是", "自由自在", "总而言之", "纵横交错", "走投无路", "足智多谋", "罪魁祸首", "左顾右盼"]}, {"num": 21, "dir": "bai-21", "title_zh": "常用成语 · 数字成语", "nhom": "td", "cy": ["四通八达", "七零八落", "三五成群", "百花齐放", "三位一体", "千真万确", "一窍不通", "一五一十", "一视同仁", "千辛万苦", "一触即发", "七上八下", "半夜三更", "千丝万缕", "四分五裂", "一网打尽", "三长两短", "一年半载", "千载难逢", "三言两语"]}, {"num": 22, "dir": "bai-22", "title_zh": "常用成语 · 人体动作", "nhom": "td", "cy": ["咬牙切齿", "手忙脚乱", "赤手空拳", "气喘吁吁", "年轻力壮", "皮开肉绽", "手无寸铁", "衣冠楚楚", "昏昏沉沉", "了如指掌", "摇头晃脑", "筋疲力尽", "长生不老", "有气无力", "昏迷不醒", "眉飞色舞", "张口结舌", "怒目而视", "焦头烂额", "面如土色"]}, {"num": 23, "dir": "bai-23", "title_zh": "常用成语 · 自然景象", "nhom": "td", "cy": ["金碧辉煌", "光彩夺目", "无声无息", "铺天盖地", "落花流水", "风吹日晒", "从天而降", "热气腾腾", "无边无际", "推波助澜", "朦朦胧胧", "惊涛骇浪", "堆积如山", "人山人海", "五彩缤纷", "光天化日", "烟消云散", "波澜壮阔", "冰天雪地", "势如破竹"]}, {"num": 24, "dir": "bai-24", "title_zh": "常用成语 · 地方生活", "nhom": "td", "cy": ["名胜古迹", "驰名中外", "山珍海味", "不知去向", "人杰地灵", "别有风味", "星罗棋布", "心旷神怡", "富丽堂皇", "戒备森严", "流连忘返", "因地制宜", "家常便饭", "本来面目", "万里长城", "安居乐业", "皇亲国戚", "小康之家", "何去何从", "灵丹妙药"]}, {"num": 25, "dir": "bai-25", "title_zh": "常用成语 · 时间快慢", "nhom": "td", "cy": ["接连不断", "久而久之", "审时度势", "不慌不忙", "当机立断", "事不宜迟", "习以为常", "屡见不鲜", "来之不易", "古往今来", "卷土重来", "大势所趋", "突飞猛进", "不合时宜", "黄金时代", "慢条斯理", "东山再起", "从长计议", "刻不容缓", "方兴未艾"]}, {"num": 26, "dir": "bai-26", "title_zh": "常用成语 · 多少程度", "nhom": "td", "cy": ["非同小可", "至高无上", "不在话下", "不计其数", "无与伦比", "绝无仅有", "举足轻重", "不折不扣", "人多势众", "庞然大物", "不足为奇", "大相径庭", "水泄不通", "屈指可数", "参差不齐", "不伦不类", "大有人在", "相差无几", "奇形怪状", "首屈一指"]}, {"num": 27, "dir": "bai-27", "title_zh": "常用成语 · 喜悦得意", "nhom": "td", "cy": ["慷慨激昂", "心满意足", "热血沸腾", "心甘情愿", "欢声雷动", "得意洋洋", "心花怒放", "求之不得", "聊以自慰", "惊喜交集", "跃跃欲试", "手舞足蹈", "喜气洋洋", "大喜过望", "欢天喜地", "如释重负", "雄心勃勃", "一往情深", "津津乐道", "喜闻乐见"]}, {"num": 28, "dir": "bai-28", "title_zh": "常用成语 · 愤怒悲伤", "nhom": "td", "cy": ["破口大骂", "怒不可遏", "气急败坏", "勃然大怒", "死去活来", "耿耿于怀", "不共戴天", "忍无可忍", "唉声叹气", "奇耻大辱", "泣不成声", "痛心疾首", "心烦意乱", "愤愤不平", "报仇雪恨", "忍气吞声", "暴跳如雷", "刻骨铭心", "百感交集", "闷闷不乐"]}, {"num": 29, "dir": "bai-29", "title_zh": "常用成语 · 惊慌不安", "nhom": "td", "cy": ["不知所措", "战战兢兢", "束手无策", "大惊失色", "手足无措", "不堪设想", "心惊肉跳", "魂飞魄散", "慌慌张张", "魂不附体", "心惊胆战", "心慌意乱", "失魂落魄", "无所适从", "防不胜防", "心神不定", "狼狈不堪", "不知所云", "惊魂未定", "受宠若惊"]}, {"num": 30, "dir": "bai-30", "title_zh": "常用成语 · 言语谈话", "nhom": "td", "cy": ["胡说八道", "口口声声", "大声疾呼", "斩钉截铁", "轻描淡写", "众口一词", "意味深长", "直截了当", "大呼小叫", "开门见山", "信口开河", "议论纷纷", "欲言又止", "答非所问", "直言不讳", "语重心长", "侃侃而谈", "平心而论", "高谈阔论", "沉默寡言"]}, {"num": 31, "dir": "bai-31", "title_zh": "常用成语 · 做事方法", "nhom": "td", "cy": ["各司其职", "全神贯注", "行之有效", "随机应变", "有条不紊", "得心应手", "不遗余力", "脚踏实地", "埋头苦干", "再接再厉", "身体力行", "专心致志", "尽心竭力", "易如反掌", "和衷共济", "量力而行", "按部就班", "事半功倍", "通力合作", "井井有条"]}, {"num": 32, "dir": "bai-32", "title_zh": "常用成语 · 品德气节", "nhom": "td", "cy": ["坚定不移", "忠心耿耿", "责无旁贷", "奋不顾身", "坚贞不屈", "小心谨慎", "德高望重", "正人君子", "光明正大", "自告奋勇", "义不容辞", "义无反顾", "循规蹈矩", "不屈不挠", "肃然起敬", "天真烂漫", "通情达理", "堂堂正正", "温文尔雅", "同心协力"]}, {"num": 33, "dir": "bai-33", "title_zh": "常用成语 · 傲慢冷漠", "nhom": "td", "cy": ["不动声色", "耀武扬威", "平起平坐", "不可一世", "置之不理", "无动于衷", "得寸进尺", "若无其事", "漫不经心", "置之度外", "满不在乎", "虚张声势", "不置可否", "不屑一顾", "装模作样", "另眼相看", "旁若无人", "掉以轻心", "装腔作势", "堂而皇之"]}, {"num": 34, "dir": "bai-34", "title_zh": "常用成语 · 作风行为", "nhom": "td", "cy": ["为所欲为", "不顾一切", "一本正经", "发号施令", "横冲直撞", "歌功颂德", "别有用心", "轻举妄动", "无法无天", "胡作非为", "气势汹汹", "偷偷摸摸", "倒行逆施", "大刀阔斧", "处心积虑", "不可告人", "争权夺利", "郑重其事", "急功近利", "旗帜鲜明"]}, {"num": 35, "dir": "bai-35", "title_zh": "常用成语 · 才智思考", "nhom": "td", "cy": ["匪夷所思", "不言而喻", "将信将疑", "聪明才智", "炉火纯青", "能工巧匠", "心中有数", "深不可测", "别出心裁", "见多识广", "深思熟虑", "出神入化", "博大精深", "闻所未闻", "顾名思义", "深信不疑", "别具一格", "有目共睹", "登峰造极", "天衣无缝"]}, {"num": 36, "dir": "bai-36", "title_zh": "常用成语 · 成功荣誉", "nhom": "td", "cy": ["大展宏图", "流芳百世", "名列前茅", "出奇制胜", "有所作为", "卓有成效", "名不虚传", "身价百倍", "大功告成", "难能可贵", "起死回生", "锦上添花", "赫赫有名", "转危为安", "汗马功劳", "不可磨灭", "叹为观止", "飞黄腾达", "克敌制胜", "出人头地"]}, {"num": 37, "dir": "bai-37", "title_zh": "常用成语 · 失败困境", "nhom": "td", "cy": ["死里逃生", "全军覆没", "荡然无存", "谈何容易", "迫不得已", "一败涂地", "节节败退", "死于非命", "不堪一击", "大势已去", "适得其反", "家破人亡", "兵荒马乱", "两败俱伤", "出生入死", "身败名裂", "身家性命", "名存实亡", "支离破碎", "志同道合"]}, {"num": 38, "dir": "bai-38", "title_zh": "常用成语 · 战争斗争", "nhom": "td", "cy": ["卧薪尝胆", "出其不意", "你死我活", "声东击西", "杀气腾腾", "各个击破", "前仆后继", "神通广大", "丧权辱国", "先发制人", "救亡图存", "训练有素", "寡不敌众", "冲锋陷阵", "按兵不动", "身经百战", "闭关自守", "神出鬼没", "调兵遣将", "势均力敌"]}, {"num": 39, "dir": "bai-39", "title_zh": "常用成语 · 社会变化", "nhom": "td", "cy": ["长治久安", "焕然一新", "拨乱反正", "轰轰烈烈", "声势浩大", "国泰民安", "忧国忧民", "天翻地覆", "大张旗鼓", "百家争鸣", "回心转意", "摇身一变", "平安无事", "名正言顺", "生气勃勃", "热火朝天", "生机勃勃", "有利可图", "天下太平", "变化多端"]}, {"num": 40, "dir": "bai-40", "title_zh": "常用成语 · 是非恶行", "nhom": "td", "cy": ["幸灾乐祸", "不明不白", "凶相毕露", "蒙在鼓里", "忘恩负义", "贪官污吏", "大逆不道", "贪生怕死", "混为一谈", "无中生有", "花言巧语", "心狠手辣", "作恶多端", "罪该万死", "危言耸听", "见死不救", "背信弃义", "伤天害理", "为非作歹", "罪大恶极"]}], NHOM = [{"id": "hsk", "zh": "HSK七—九级", "vi": "Theo cấp HSK", "lessons": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}, {"id": "td", "zh": "常用成语", "vi": "Thông dụng (theo chủ đề)", "lessons": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]}, {"id": "tc", "zh": "成语查询", "vi": "Tra cứu", "lessons": []}], $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var tab = (location.hash || '#hsk').slice(1), q = '';
+  function ve() {
+    $('nav').innerHTML = NHOM.map(function (n) { return '<button data-t="' + n.id + '" class="' + (n.id === tab ? 'on' : '') + '"><span class="zh">' + n.zh + '</span></button>'; }).join('');
+    var n = NHOM.filter(function (x) { return x.id === tab; })[0] || NHOM[0];
+    var h = '<div class="hd"><h2><span class="zh">' + n.zh + '</span><small>' + n.vi + '</small></h2><p class="zh">' +
+      (n.id === 'tc' ? '收录5475条成语。输入汉字或拼音查找。' : n.id === 'hsk' ? '《等级标准》词汇表中的成语，每课20个。' : '常用成语，按主题分课，每课20个。') + '</p></div>';
+    if (n.id === 'tc') { $('main').innerHTML = h + '<div class="tb"><input id="tim" placeholder="搜索：汉字 / 拼音（不带声调也可以）" value="' + esc(q) + '"></div><div id="kq" class="zh">正在加载词典……</div>'; taiTc(); return; }
+    var ds = ML.filter(function (b) { return b.nhom === n.id; });
+    $('main').innerHTML = h + (ds.length ? ds.map(function (b) {
+      return '<a class="bai" href="' + b.dir + '/index.html"><span class="n">' + b.num + '</span><span><b>' + esc(b.title_zh) + '</b><small>' + b.cy.join('、') + '</small></span></a>';
+    }).join('') : '<p class="zh" style="color:var(--muted)">即将推出。</p>');
+  }
+  var TD = null;
+  function taiTc() {
+    if (window.TUDIEN) { TD = window.TUDIEN; locTc(); return; }
+    var s = document.createElement('script'); s.src = 'assets/tu-dien.js?v=1796029732'; s.onload = function () { TD = window.TUDIEN; locTc(); }; document.body.appendChild(s);
+  }
+  var bo = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ\s]/g, '').toLowerCase(); };
+  function locTc() {
+    if (!TD || !$('#kq')) return; var k = q.trim(), kb = bo(k);
+    var ds = !k ? TD.filter(function (x) { return x.hsk; }) : TD.filter(function (x) { return x.cy.indexOf(k) >= 0 || (kb && /^[a-z]+$/.test(kb) && bo(x.py).indexOf(kb) === 0); });
+    $('#kq').innerHTML = '<p style="color:var(--muted)">' + (k ? '找到' + ds.length + '条' : 'HSK成语' + ds.length + '条（输入关键词查全部）') + (ds.length > 200 ? '，显示前200条' : '') + '</p><div class="tc-ds">' +
+      ds.slice(0, 200).map(function (x) { return '<a data-i="' + TD.indexOf(x) + '"><small>' + esc(x.py) + '</small><b>' + esc(x.cy) + '</b>' + (x.hsk ? '<span class="nhan cap">HSK ' + (x.hsk >= 7 ? '七—九' : x.hsk) + '级</span>' : '') + '</a>'; }).join('') + '</div>';
+  }
+  function ct(x) {
+    var tim = function (c) { for (var i = 0; i < TD.length; i++) if (TD[i].cy === c) return i; return -1; };
+    var lk = function (a) { return (a || []).map(function (c) { var i = tim(c); return i >= 0 ? '<a class="lien" data-i="' + i + '">' + esc(c) + '</a>' : '<span class="lien">' + esc(c) + '</span>'; }).join(''); };
+    var hl = function (s) { return esc(s).replace(/～/g, '<span class="hl">' + esc(x.cy) + '</span>'); };
+    $('#mbox').innerHTML = '<button class="x" onclick="document.getElementById(\'modal\').classList.remove(\'on\')">×</button><div class="ct-dau"><div><div class="py">' + esc(x.py) + '</div><div class="cy">' + esc(x.cy) + '</div></div><button class="nghe" id="ctN">🔊</button>' + (x.hsk ? '<span class="nhan cap">HSK ' + (x.hsk >= 7 ? '七—九' : x.hsk) + '级</span>' : '') + '</div>' +
+      [['释义', esc(x.sy)], ['出处', esc(x.cc)], ['例句', x.lj && hl(x.lj)], ['近义', lk(x.jy)], ['反义', lk(x.fy)], ['辨析', x.bx && '<div class="bxk">' + hl(x.bx) + '</div>'], ['典故', esc(x.dg)]]
+        .filter(function (r) { return r[1]; }).map(function (r) { return '<div class="muc"><h4>【' + r[0] + '】</h4><div class="nd">' + r[1] + '</div></div>'; }).join('');
+    $('#modal').classList.add('on');
+    $('#ctN').onclick = function () { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(x.cy); u.lang = 'zh-CN'; u.rate = .85; speechSynthesis.speak(u); } catch (e) {} };
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('nav [data-t]'); if (t) { tab = t.dataset.t; history.replaceState(null, '', '#' + tab); ve(); return; }
+    var a = e.target.closest('[data-i]'); if (a && TD) { ct(TD[+a.dataset.i]); return; }
+    if (e.target.id === 'modal') e.target.classList.remove('on');
+  });
+  document.addEventListener('input', function (e) { if (e.target.id === 'tim') { q = e.target.value; locTc(); } });
+  $('#tfs').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
+  ve();
+})();
+</script>
+</body>
+</html>

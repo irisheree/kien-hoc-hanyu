@@ -1,0 +1,1 @@
+window.LESSON = {"course": {"title": "Chữ & Từ HSK 3.0", "short": "Chữ & Từ HSK 3.0", "brand": "Kiến Học Tập", "slogan": ""}, "meta": {"num": 5, "cap": 5, "title_zh": "五级汉字 · 五级词汇", "title_vi": "HSK 5 · 300 chữ Hán · 1071 từ vựng"}, "vocab": []};

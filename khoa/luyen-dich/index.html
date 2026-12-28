@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head><script src="/kien-hoc-hanyu/cau-hinh.js"></script><script src="/kien-hoc-hanyu/kht.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện dịch HSK · Kiến Học Tập</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/mimi.css?v=1">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<header class="top">
+  <a class="brand" href="./" title="Về trang chọn bài">
+    <img src="assets/logo.png" alt="Kiến Học Tập" width="48" height="48">
+    <span><b>Kiến Học Tập</b><small></small></span>
+  </a>
+  <nav class="top-nav">
+    <button class="pytg" type="button" aria-pressed="true" title="Bật / tắt pinyin"><i></i><span>Pinyin</span></button>
+    <a href="nguphap/index.html" target="_blank" rel="noopener">📖 <span>Ngữ pháp HSK</span></a>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- 1. CHỌN BÀI -->
+  <section id="v-setup" class="view">
+    <div class="hero">
+      <div class="hero-zh zh" aria-hidden="true">翻译</div>
+      <h1>Luyện dịch <span class="grad">Việt ⇄ Trung</span></h1>
+      <p>Chọn cấp độ, chiều dịch và số câu. máy sẽ ra đề ngẫu nhiên, chấm từng câu và giảng cách dịch cho bạn!</p>
+    </div>
+
+    <div class="card setup">
+      <div class="step">
+        <div class="step-h"><i>1</i> Chọn cấp độ <small>bấm để chọn một hoặc nhiều cấp</small></div>
+        <div class="chips" id="lv-chips"></div>
+        <div class="row-mini"><button class="link" id="lv-all" type="button">Chọn tất cả</button><button class="link" id="lv-none" type="button">Bỏ chọn</button></div>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>2</i> Chiều dịch</div>
+        <div class="dirs" id="dir-seg">
+          <button type="button" data-v="v2z"><b>Việt → Trung</b><span class="zh">越 → 中</span><small>Gõ chữ Hán</small></button>
+          <button type="button" data-v="z2v"><b>Trung → Việt</b><span class="zh">中 → 越</span><small>Gõ tiếng Việt</small></button>
+          <button type="button" data-v="mix"><b>Cả hai</b><span class="zh">越 ⇄ 中</span><small>Xen kẽ ngẫu nhiên</small></button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>3</i> Dạng bài <small>chọn một hoặc nhiều dạng</small></div>
+        <div class="kinds" id="kind-chips">
+          <button type="button" data-v="cb"><b>🌱 Câu cơ bản</b><small>Câu ngắn, 1–2 vế · HSK 1–6</small></button>
+          <button type="button" data-v="nc"><b>🔥 Câu nâng cao</b><small>Câu dài, nhiều vế · HSK 4–6</small></button>
+          <button type="button" data-v="dv"><b>📜 Đoạn văn</b><small>3–5 câu liền mạch · HSK 5–6</small></button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>4</i> Số câu</div>
+        <div class="nums" id="num-seg">
+          <button type="button" data-v="5">5</button><button type="button" data-v="10">10</button>
+          <button type="button" data-v="15">15</button><button type="button" data-v="20">20</button>
+          <button type="button" data-v="30">30</button>
+          <label class="custom">Tự chọn <input id="num-custom" type="number" min="1" max="300" inputmode="numeric" placeholder="…"></label>
+        </div>
+      </div>
+
+      <div class="pyline">Pinyin: <button class="pytg" type="button" aria-pressed="true"><i></i><span>Pinyin</span></button> <small>tắt pinyin để luyện nhớ mặt chữ</small></div>
+
+      <div class="pool" id="pool-info"></div>
+      <button class="btn big" id="btn-start" type="button">Bắt đầu luyện dịch ▶</button>
+    </div>
+
+    <div class="how">
+      <div class="how-i"><b>✍️ Dịch</b><span>Gõ bản dịch của bạn rồi bấm Kiểm tra (hoặc Enter).</span></div>
+      <div class="how-i"><b>✅ Chấm</b><span>Chữ <em class="hit">xanh</em> là khớp đáp án, chữ <em class="miss">đỏ</em> là còn thiếu.</span></div>
+      <div class="how-i"><b>📚 Học</b><span>Xem phân tích từng vế, từ khóa và ngữ pháp của câu.</span></div>
+      <div class="how-i"><b>🏁 Tổng kết</b><span>Điểm số, câu sai và ngữ pháp bạn cần ôn lại.</span></div>
+    </div>
+  </section>
+
+  <!-- 2. LÀM BÀI -->
+  <section id="v-quiz" class="view" hidden>
+    <div class="qbar">
+      <button class="link" id="btn-quit" type="button">✕ Thoát</button>
+      <div class="prog"><div id="prog-fill"></div></div>
+      <div class="qcount" id="qcount"></div>
+      <button class="pytg" type="button" aria-pressed="true" title="Bật / tắt pinyin"><i></i><span>Pinyin</span></button>
+    </div>
+    <div class="qgrid">
+      <div class="qcol">
+        <div class="card qcard">
+          <div class="qmeta" id="qmeta"></div>
+          <div class="qbubble">
+            <div class="qdir" id="qdir"></div>
+            <div class="qtext" id="qtext"></div>
+            <div class="qpy" id="qpy"></div>
+          </div>
+          <textarea id="ans" rows="3" placeholder="Gõ bản dịch của bạn…" spellcheck="false"></textarea>
+          <div class="kbd-hint">Enter: kiểm tra · Shift + Enter: xuống dòng</div>
+          <div class="acts" id="acts-ask">
+            <button class="btn ghost" id="btn-skip" type="button">Không biết, xem đáp án</button>
+            <button class="btn" id="btn-check" type="button">Kiểm tra ✓</button>
+          </div>
+          <div id="result" hidden></div>
+          <div class="acts" id="acts-next" hidden>
+            <button class="btn ghost" id="btn-override" type="button">Tôi dịch đúng ý, chỉ khác cách nói</button>
+            <button class="btn" id="btn-next" type="button">Câu tiếp ▶</button>
+          </div>
+        </div>
+      </div>
+      <aside class="card gpanel" id="gpanel"></aside>
+    </div>
+  </section>
+
+  <!-- 3. TỔNG KẾT -->
+  <section id="v-sum" class="view" hidden></section>
+</main>
+
+<footer class="foot">Kiến Học Tập</footer>
+
+<script src="assets/data.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
+<script src="assets/mimi.js?v=1" data-greet="你好！我是咪咪，一起练翻译吧！|Chào bạn! Mình là MiMi, cùng luyện dịch nhé!"></script>
+</body>
+</html>

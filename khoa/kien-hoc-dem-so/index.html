@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <script src="/kien-hoc-hanyu/cau-hinh.js"></script><script src="/kien-hoc-hanyu/kht.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiến Học Tập — Game Phản Xạ Số Đếm Tiếng Trung</title>
+  <meta name="description" content="Học số đếm từ 0 đến chục tỷ, số âm, độ, thập phân, phân số, phần trăm, giá tiền, giờ giấc và luyện phản xạ cực nhanh cùng Kiến Học Tập." />
+  <link rel="icon" href="assets/logo-kien-hoc-tap.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo-frame">
+          <img src="assets/logo-kien-hoc-tap.jpg" alt="Logo Kiến Học Tập" class="brand-logo-img" />
+        </div>
+        <div>
+          <h1 class="brand-title">
+            <span class="brand-kien">KIẾN</span> <span class="brand-hoc">HỌC TẬP</span>
+          </h1>
+          <p class="brand-sub">Phản xạ số đếm siêu tốc</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnSfxToggle" class="icon-pill" type="button" title="Bật/tắt âm thanh hiệu ứng">
+          🔊
+        </button>
+
+        <div class="trophy-pill" title="Kỷ lục điểm cao nhất">
+          🏆 <strong id="bestScoreTop">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 2 MAIN VIEWS: 1) CORE NUMBERS, 2) REFLEX GAME -->
+    <nav class="main-nav" role="tablist" aria-label="Chọn khu vực">
+      <button class="nav-pill active" data-view="learn" role="tab" aria-selected="true" type="button">
+        <span>📖</span> Học Số Quan Trọng
+      </button>
+      <button class="nav-pill nav-pill-game" data-view="game" role="tab" aria-selected="false" type="button">
+        <span>🎮</span> Chơi Game Phản Xạ
+      </button>
+    </nav>
+
+    <!-- =================================================
+         VIEW 1: CORE NUMBERS + EXTENDED TOPICS
+         ================================================= -->
+    <section id="view-learn" class="view-panel active" role="tabpanel">
+      <div class="hero-banner">
+        <div class="hero-banner-left">
+          <img src="assets/logo-kien-hoc-tap.jpg" alt="Kiến Học Tập" class="hero-mascot" />
+          <div>
+            <span id="learnLangBadge" class="badge badge-zh">🇨🇳 Đang học: Tiếng Trung</span>
+            <h2 class="hero-heading">Học nhanh số cốt lõi, số toán học &amp; đời sống — rồi vào game phản xạ!</h2>
+            <p class="hero-desc">
+              Nắm vững từ <strong>0 → chục tỷ</strong>, đến <strong>số âm, độ, thập phân, phân số, %</strong> và <strong>giá tiền, số ĐT, năm, giờ</strong>. Nhấn từng thẻ để nghe đọc chuẩn.
+            </p>
+          </div>
+        </div>
+        <button id="btnGoPlay" class="cta-game-btn" type="button">
+          🎮 Chơi Game Ngay →
+        </button>
+      </div>
+
+      <!-- Group 1: 0 - 10 -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h3>1️⃣ Các số nền tảng (0 – 10)</h3>
+            <p class="muted">Nền tảng quan trọng nhất — nhấn từng thẻ để nghe đọc</p>
+          </div>
+          <button id="btnPlayCore10" class="outline-btn" type="button">▶ Đọc lần lượt 1 → 10</button>
+        </div>
+        <div id="coreGrid0to10" class="core-grid"></div>
+      </div>
+
+      <!-- Group 2: 11-19 & Tens (20 - 90) -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h3>2️⃣ Nhóm 11 – 19 &amp; Hàng chục (20 – 90)</h3>
+            <p id="tensRuleTip" class="muted"></p>
+          </div>
+        </div>
+        <div id="coreGrid11to19" class="core-grid core-grid-compact" style="margin-bottom:14px"></div>
+        <div id="coreGridTens" class="core-grid core-grid-compact"></div>
+      </div>
+
+      <!-- Group 3: Big Milestone Numbers up to 10 Billion -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h3>3️⃣ Các mốc số lớn (100 → 10 Tỷ)</h3>
+            <p id="bigRuleTip" class="muted"></p>
+          </div>
+        </div>
+        <div id="coreGridBig" class="core-grid core-grid-big"></div>
+      </div>
+
+      <!-- Group 4: Compound Numbers + Universal Quick Try -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h3>4️⃣ Cách ghép &amp; đọc số lẻ (ví dụ: 34, 743, 2.508...)</h3>
+            <p id="compoundRuleTip" class="muted"></p>
+          </div>
+        </div>
+        <div id="coreGridExamples" class="example-grid"></div>
+
+        <div class="quick-try-bar">
+          <div class="quick-try-input-group">
+            <label for="quickTryInput">🔎 Thử gõ bất kỳ (số đến 99 tỷ, <code>-15</code>, <code>3.14</code>, <code>3/4</code>, <code>25%</code>, <code>-5C</code>, <code>21st</code>, <code>5^2</code>, <code>15/08/2026</code>):</label>
+            <input type="text" id="quickTryInput" value="743" placeholder="VD: 743, -15, 3/4, 21st, 5^2, 15/08/2026" />
+          </div>
+          <div id="quickTryOutput" class="quick-try-output"></div>
+        </div>
+      </div>
+
+      <!-- Group 5: Extended Math, Daily Life & Traps (Compact Tabs) -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h3>5️⃣ Mở rộng: Toán học, Đời sống &amp; Bẫy phát âm</h3>
+            <p class="muted">Chọn từng chủ đề để xem công thức ngắn và bấm nghe ví dụ chuẩn</p>
+          </div>
+        </div>
+
+        <div class="ext-tabs" id="extTabs" role="tablist">
+          <button class="ext-tab active" data-ext="neg_deg" type="button">➖ Số âm &amp; Độ</button>
+          <button class="ext-tab" data-ext="dec_pct" type="button">🔹 Thập phân &amp; %</button>
+          <button class="ext-tab" data-ext="fraction" type="button">🍕 Phân số</button>
+          <button class="ext-tab" data-ext="ordinal" type="button">🏅 Số thứ tự</button>
+          <button class="ext-tab" data-ext="measure" type="button">📏 Đo lường &amp; Phép tính</button>
+          <button class="ext-tab" data-ext="pow_roman" type="button">⚡ Lũy thừa &amp; La Mã</button>
+          <button class="ext-tab" data-ext="price" type="button">💰 Giá tiền</button>
+          <button class="ext-tab" data-ext="phone" type="button">📱 Số điện thoại</button>
+          <button class="ext-tab" data-ext="date" type="button">📆 Ngày tháng năm</button>
+          <button class="ext-tab" data-ext="year_time" type="button">⏰ Năm &amp; Giờ</button>
+          <button class="ext-tab" data-ext="ratio_times" type="button">⚖️ Tỉ số &amp; Số lần</button>
+          <button class="ext-tab" data-ext="discount_approx" type="button">🏷️ Giảm giá &amp; Ước lượng</button>
+          <button class="ext-tab" data-ext="room_floor" type="button">🏢 Tầng &amp; Số phòng</button>
+          <button class="ext-tab" data-ext="traps" type="button">⚠️ Bẫy phát âm</button>
+        </div>
+
+        <div id="extRuleBanner" class="ext-rule-banner"></div>
+        <div id="extCardsGrid" class="example-grid"></div>
+      </div>
+
+      <div class="bottom-cta">
+        <p>Đã nắm đủ các loại số từ cơ bản đến toán học &amp; đời sống? Vào đấu trường ngay!</p>
+        <button id="btnGoPlayBottom" class="cta-game-btn" type="button">
+          ⚡ Vào Đấu Trường Phản Xạ →
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================
+         VIEW 2: REFLEX GAME ARENA
+         ================================================= -->
+    <section id="view-game" class="view-panel" role="tabpanel">
+      <!-- LOBBY SCREEN -->
+      <div id="gameLobby" class="game-lobby">
+        <div class="lobby-card">
+          <div class="lobby-header">
+            <span id="gameLangBadge" class="badge badge-zh">🇨🇳 Chế độ: Tiếng Trung</span>
+            <h2>🎮 Đấu Trường Phản Xạ Số</h2>
+            <p class="muted">Chọn <strong>Chủ đề số</strong>, <strong>Trò chơi</strong> và <strong>Thời gian</strong> rồi bấm Bắt đầu!</p>
+          </div>
+
+          <!-- STEP 1: TOPIC GROUP TABS -->
+          <div class="lobby-section">
+            <label class="lobby-label">Bước 1: Chọn chủ đề / mức số muốn luyện</label>
+
+            <div class="topic-group-tabs" id="topicGroupTabs">
+              <button class="tg-tab active" data-group="numbers" type="button">🔢 Số đếm (1 → 99 Tỷ)</button>
+              <button class="tg-tab" data-group="math" type="button">📐 Toán học &amp; Đo lường</button>
+              <button class="tg-tab" data-group="life" type="button">🌍 Đời sống &amp; Bẫy</button>
+            </div>
+
+            <!-- Group A: Standard Integers -->
+            <div id="group-numbers" class="topic-group-panel active">
+              <div class="level-grid" id="levelGrid">
+                <button class="level-btn active" data-topic="integer" data-min="1" data-max="10" data-key="10" data-label="1 – 10" type="button">
+                  <span class="lvl-icon">🌱</span>
+                  <strong>1 – 10</strong>
+                  <small>Khởi động</small>
+                </button>
+                <button class="level-btn" data-topic="integer" data-min="1" data-max="100" data-key="100" data-label="1 – 100" type="button">
+                  <span class="lvl-icon">🌿</span>
+                  <strong>1 – 100</strong>
+                  <small>Số lẻ 2 chữ số</small>
+                </button>
+                <button class="level-btn" data-topic="integer" data-min="1" data-max="1000" data-key="1000" data-label="1 – 1.000" type="button">
+                  <span class="lvl-icon">🌳</span>
+                  <strong>1 – 1.000</strong>
+                  <small>Hàng trăm</small>
+                </button>
+                <button class="level-btn" data-topic="integer" data-min="1000" data-max="1000000" data-key="1m" data-label="1K – 1 Triệu" type="button">
+                  <span class="lvl-icon">🔥</span>
+                  <strong>1K – 1 Triệu</strong>
+                  <small>Nghìn &amp; Triệu</small>
+                </button>
+                <button class="level-btn" data-topic="integer" data-min="1000000" data-max="1000000000" data-key="1b" data-label="1Tr – 1 Tỷ" type="button">
+                  <span class="lvl-icon">💎</span>
+                  <strong>1Tr – 1 Tỷ</strong>
+                  <small>Hàng tỷ</small>
+                </button>
+                <button class="level-btn" data-topic="integer" data-min="100000000" data-max="99000000000" data-key="99b" data-label="100Tr – 99 Tỷ" type="button">
+                  <span class="lvl-icon">👑</span>
+                  <strong>100Tr – 99 Tỷ</strong>
+                  <small>Siêu khó (Chục tỷ)</small>
+                </button>
+              </div>
+
+              <div id="customRangeBox" class="custom-range-box">
+                <div class="custom-range-top">
+                  <label class="custom-radio-label">
+                    <input type="checkbox" id="useCustomRange" />
+                    <span>✏️ <strong>Tự chọn khoảng số của riêng bạn</strong> (0 → 99.999.999.999)</span>
+                  </label>
+                </div>
+                <div class="custom-range-inputs">
+                  <div class="cr-field">
+                    <label for="customMinInput">Từ số</label>
+                    <input type="number" id="customMinInput" min="0" max="99999999990" value="10" />
+                  </div>
+                  <span class="cr-arrow">→</span>
+                  <div class="cr-field">
+                    <label for="customMaxInput">Đến số</label>
+                    <input type="number" id="customMaxInput" min="5" max="99999999999" value="999" />
+                  </div>
+                  <button id="btnApplyCustom" class="outline-btn" type="button">Dùng khoảng này</button>
+                </div>
+                <div id="customRangeStatus" class="cr-status"></div>
+              </div>
+            </div>
+
+            <!-- Group B: Math & Measurement -->
+            <div id="group-math" class="topic-group-panel">
+              <div class="level-grid">
+                <button class="level-btn" data-topic="negative" data-key="negative" data-label="Số âm" type="button">
+                  <span class="lvl-icon">➖</span>
+                  <strong>Số âm</strong>
+                  <small>-15, -240...</small>
+                </button>
+                <button class="level-btn" data-topic="degree" data-key="degree" data-label="Nhiệt độ & Góc" type="button">
+                  <span class="lvl-icon">🌡️</span>
+                  <strong>Nhiệt độ &amp; Độ</strong>
+                  <small>-5°C, 37.5°C, 90°</small>
+                </button>
+                <button class="level-btn" data-topic="decimal" data-key="decimal" data-label="Số thập phân" type="button">
+                  <span class="lvl-icon">🔹</span>
+                  <strong>Số thập phân</strong>
+                  <small>3.14, 0.05...</small>
+                </button>
+                <button class="level-btn" data-topic="fraction" data-key="fraction" data-label="Phân số" type="button">
+                  <span class="lvl-icon">🍕</span>
+                  <strong>Phân số</strong>
+                  <small>1/2, 3/4, 2/5...</small>
+                </button>
+                <button class="level-btn" data-topic="percent" data-key="percent" data-label="Phần trăm" type="button">
+                  <span class="lvl-icon">📊</span>
+                  <strong>Phần trăm</strong>
+                  <small>12.5%, 25%...</small>
+                </button>
+                <button class="level-btn" data-topic="ordinal" data-key="ordinal" data-label="Số thứ tự" type="button">
+                  <span class="lvl-icon">🏅</span>
+                  <strong>Số thứ tự</strong>
+                  <small id="hintOrdinal">1st, 2nd, 3rd...</small>
+                </button>
+                <button class="level-btn" data-topic="measure" data-key="measure" data-label="Đơn vị đo lường" type="button">
+                  <span class="lvl-icon">📏</span>
+                  <strong>Đo lường</strong>
+                  <small>km, kg, cm, m, L</small>
+                </button>
+                <button class="level-btn" data-topic="math_ops" data-key="math_ops" data-label="Tính nhẩm (+ − × ÷)" type="button">
+                  <span class="lvl-icon">🧮</span>
+                  <strong>Tính nhẩm</strong>
+                  <small>Cộng, trừ, nhân, chia</small>
+                </button>
+                <button class="level-btn" data-topic="power" data-key="power" data-label="Lũy thừa & Căn" type="button">
+                  <span class="lvl-icon">⚡</span>
+                  <strong>Lũy thừa &amp; Căn</strong>
+                  <small>5², 2³, 10⁴, √9...</small>
+                </button>
+                <button class="level-btn" data-topic="roman" data-key="roman" data-label="Số La Mã" type="button">
+                  <span class="lvl-icon">🏛️</span>
+                  <strong>Số La Mã</strong>
+                  <small>IV, IX, XIV, L, C...</small>
+                </button>
+                <button class="level-btn" data-topic="math_mix" data-key="math_mix" data-label="Tổng hợp Toán" type="button">
+                  <span class="lvl-icon">🎲</span>
+                  <strong>Tổng hợp Toán</strong>
+                  <small>Trộn tất cả loại trên</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Group C: Daily Life & Traps -->
+            <div id="group-life" class="topic-group-panel">
+              <div class="level-grid">
+                <button class="level-btn" data-topic="price" data-key="price" data-label="Giá tiền" type="button">
+                  <span class="lvl-icon">💰</span>
+                  <strong>Giá tiền</strong>
+                  <small>3.50, 25.80...</small>
+                </button>
+                <button class="level-btn" data-topic="phone" data-key="phone" data-label="Số điện thoại" type="button">
+                  <span class="lvl-icon">📱</span>
+                  <strong>Số điện thoại</strong>
+                  <small id="hintPhone">Đọc từng số, 0 → oh</small>
+                </button>
+                <button class="level-btn" data-topic="date" data-key="date" data-label="Ngày tháng năm" type="button">
+                  <span class="lvl-icon">📆</span>
+                  <strong>Ngày tháng năm</strong>
+                  <small>15/08/2026, 01/05...</small>
+                </button>
+                <button class="level-btn" data-topic="year" data-key="year" data-label="Năm" type="button">
+                  <span class="lvl-icon">📅</span>
+                  <strong>Năm</strong>
+                  <small>1999, 2026...</small>
+                </button>
+                <button class="level-btn" data-topic="time" data-key="time" data-label="Giờ giấc" type="button">
+                  <span class="lvl-icon">⏰</span>
+                  <strong>Giờ giấc</strong>
+                  <small>3:15, 3:30, 8:45...</small>
+                </button>
+                <button class="level-btn" data-topic="ratio" data-key="ratio" data-label="Tỉ số & Tỉ lệ" type="button">
+                  <span class="lvl-icon">⚖️</span>
+                  <strong>Tỉ số &amp; Tỉ lệ</strong>
+                  <small>3:1, 2:0, 5:4...</small>
+                </button>
+                <button class="level-btn" data-topic="times" data-key="times" data-label="Số lần (1×, 2×...)" type="button">
+                  <span class="lvl-icon">🔁</span>
+                  <strong>Số lần</strong>
+                  <small id="hintTimes">once, twice, 3 times...</small>
+                </button>
+                <button class="level-btn" data-topic="discount" data-key="discount" data-label="Giảm giá" type="button">
+                  <span class="lvl-icon">🏷️</span>
+                  <strong>Giảm giá</strong>
+                  <small id="hintDiscount">20% off, 50% off...</small>
+                </button>
+                <button class="level-btn" data-topic="approx" data-key="approx" data-label="Khoảng & Ước lượng" type="button">
+                  <span class="lvl-icon">≈</span>
+                  <strong>Ước lượng</strong>
+                  <small>10–15, ≈20, 100+</small>
+                </button>
+                <button class="level-btn" data-topic="room_floor" data-key="room_floor" data-label="Tầng & Số phòng" type="button">
+                  <span class="lvl-icon">🏢</span>
+                  <strong>Tầng &amp; Phòng</strong>
+                  <small>Tầng 3, Phòng 402...</small>
+                </button>
+                <button class="level-btn" data-topic="traps" data-key="traps" data-label="Luyện Bẫy" type="button">
+                  <span class="lvl-icon">⚠️</span>
+                  <strong>Luyện Bẫy</strong>
+                  <small>4/10/14/40, 13/30</small>
+                </button>
+                <button class="level-btn" data-topic="life_mix" data-key="life_mix" data-label="Tổng hợp Đời sống" type="button">
+                  <span class="lvl-icon">🎲</span>
+                  <strong>Tổng hợp Đời sống</strong>
+                  <small>Trộn tất cả loại trên</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: 6 GAME MODES -->
+          <div class="lobby-section">
+            <label class="lobby-label">Bước 2: Chọn trò chơi phản xạ (6 chế độ)</label>
+            <div class="mode-grid" id="gameModeGrid">
+              <button class="mode-card active" data-mode="speed" type="button">
+                <div class="mode-icon">⚡</div>
+                <div class="mode-info">
+                  <strong>Phản Xạ Tốc Độ</strong>
+                  <span>Nhìn số/chữ → chọn 1 trong 4 đáp án na ná nhau (phím 1-4)</span>
+                </div>
+              </button>
+              <button class="mode-card" data-mode="listen" type="button">
+                <div class="mode-icon">🎧</div>
+                <div class="mode-info">
+                  <strong>Nghe &amp; Bắt Số</strong>
+                  <span>Nghe giọng đọc bản xứ → chọn nhanh đáp án đúng</span>
+                </div>
+              </button>
+              <button class="mode-card" data-mode="dictation" type="button">
+                <div class="mode-icon">✍️</div>
+                <div class="mode-info">
+                  <strong>Nghe &amp; Tự Viết Số</strong>
+                  <span>Nghe đọc (có nút chậm) → tự gõ lại số rồi nhấn Enter</span>
+                </div>
+              </button>
+              <button class="mode-card" data-mode="bubble" type="button">
+                <div class="mode-icon">🎈</div>
+                <div class="mode-info">
+                  <strong>Đập Bong Bóng Số</strong>
+                  <span>Đập đúng 1 trong 6 quả bóng mang số mục tiêu!</span>
+                </div>
+              </button>
+              <button class="mode-card" data-mode="truefalse" type="button">
+                <div class="mode-icon">✅</div>
+                <div class="mode-info">
+                  <strong>Đúng hay Sai Siêu Tốc</strong>
+                  <span>Kiểm tra cặp số/chữ siêu nhanh — trị bẫy 3/4 vs 4/3, 14 vs 40 (phím ←/→)</span>
+                </div>
+              </button>
+              <button class="mode-card" data-mode="compare" type="button">
+                <div class="mode-icon">⚖️</div>
+                <div class="mode-info">
+                  <strong>Số Nào Lớn Hơn?</strong>
+                  <span>So sánh 2 số bằng ngoại ngữ → bấm chọn bên LỚN HƠN (phím ←/→)</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: DURATION -->
+          <div class="lobby-section">
+            <label class="lobby-label">Bước 3: Chọn thời gian chơi</label>
+            <div class="duration-grid" id="durationGrid">
+              <button class="dur-btn" data-sec="60" type="button">⚡ 1 phút</button>
+              <button class="dur-btn active" data-sec="120" type="button">🔥 2 phút</button>
+              <button class="dur-btn" data-sec="180" type="button">💪 3 phút</button>
+              <button class="dur-btn" data-sec="300" type="button">🏆 5 phút</button>
+              <button class="dur-btn" data-sec="0" type="button">♾️ Không giới hạn</button>
+            </div>
+          </div>
+
+          <div class="lobby-footer">
+            <div class="lobby-best">
+              Đang chọn: <strong id="lobbyRangeSummary">1 – 10</strong> • Kỷ lục: <strong id="lobbyBestScore">0</strong> điểm
+            </div>
+            <button id="btnStartGame" class="start-game-btn" type="button">
+              🚀 BẮT ĐẦU CHƠI (2 phút)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE GAMEPLAY SCREEN -->
+      <div id="gamePlay" class="game-play" hidden>
+        <div class="hud-bar">
+          <div class="hud-left">
+            <button id="btnExitGame" class="exit-btn" type="button" title="Thoát về chọn mức">✕ Thoát</button>
+            <div class="hud-hearts" id="hudHearts" aria-label="Mạng sống">❤️❤️❤️</div>
+          </div>
+
+          <div class="hud-timer-wrap">
+            <div class="hud-timer-text">⏱ <strong id="hudTime">02:00</strong></div>
+            <div class="timer-track">
+              <div id="timerFill" class="timer-fill"></div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="hud-combo" id="hudCombo">🔥 x1</div>
+            <div class="hud-score">⭐ <strong id="hudScore">0</strong></div>
+          </div>
+        </div>
+
+        <!-- Arena 1: Speed & Listen (4 Choices) -->
+        <div id="arenaChoices" class="arena-card">
+          <div class="arena-top-meta">
+            <span id="arenaModeTag" class="badge badge-en">⚡ Phản Xạ Tốc Độ</span>
+            <span id="arenaFastBonus" class="bonus-toast" aria-live="polite"></span>
+          </div>
+          <div id="arenaPrompt" class="arena-prompt"></div>
+          <div id="arenaOptions" class="arena-options"></div>
+        </div>
+
+        <!-- Arena 2: Dictation (Listen & Type) -->
+        <div id="arenaDictation" class="arena-card" hidden>
+          <div class="arena-top-meta">
+            <span id="dictationModeTag" class="badge badge-en">✍️ Nghe &amp; Tự Viết Số</span>
+            <span id="dictationToast" class="bonus-toast" aria-live="polite"></span>
+          </div>
+          <div class="arena-prompt dictation-prompt">
+            <p class="muted" style="margin:0">Nghe giọng đọc rồi gõ lại đúng con số bên dưới (nhấn <strong>Enter</strong> để nộp):</p>
+            <div class="dictation-audio-row">
+              <button id="btnDictSpeak" class="listen-big-btn" type="button">🔊 Nghe số</button>
+              <button id="btnDictSpeakSlow" class="outline-btn" type="button">🐢 Nghe chậm</button>
+            </div>
+          </div>
+          <form id="dictationForm" class="dictation-form" autocomplete="off">
+            <div class="dictation-input-row">
+              <input type="text" id="dictationInput" class="dictation-input" placeholder="Gõ con số bạn nghe được..." autocomplete="off" />
+              <button id="btnDictSubmit" class="start-game-btn dict-submit-btn" type="submit">✓ Kiểm tra</button>
+            </div>
+            <div id="dictationPreview" class="dictation-preview"></div>
+            <div id="dictationFeedback" class="dictation-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Arena 3: Bubble Pop -->
+        <div id="arenaBubbles" class="arena-card bubble-arena-card" hidden>
+          <div class="bubble-target-bar">
+            <div>
+              <span class="bubble-target-label">Đập đúng bong bóng của số:</span>
+              <div id="bubbleTargetText" class="bubble-target-word"></div>
+            </div>
+            <button id="btnBubbleSpeak" class="speak-circle-btn" type="button" title="Nghe lại">🔊</button>
+          </div>
+          <div id="bubbleField" class="bubble-field"></div>
+        </div>
+
+        <!-- Arena 4: True / False Blitz -->
+        <div id="arenaTrueFalse" class="arena-card" hidden>
+          <div class="arena-top-meta">
+            <span id="tfModeTag" class="badge badge-en">✅ Đúng hay Sai Siêu Tốc</span>
+            <span id="tfToast" class="bonus-toast" aria-live="polite"></span>
+          </div>
+          <div id="tfPrompt" class="arena-prompt tf-prompt"></div>
+          <div class="tf-actions">
+            <button id="btnTfTrue" class="tf-btn tf-true" type="button">
+              <span class="tf-key">←</span>
+              <strong>✓ ĐÚNG</strong>
+            </button>
+            <button id="btnTfFalse" class="tf-btn tf-false" type="button">
+              <span class="tf-key">→</span>
+              <strong>✕ SAI</strong>
+            </button>
+          </div>
+          <div id="tfFeedback" class="dictation-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Arena 5: Compare Blitz (Which is Bigger?) -->
+        <div id="arenaCompare" class="arena-card" hidden>
+          <div class="arena-top-meta">
+            <span id="cmpModeTag" class="badge badge-en">⚖️ Số Nào Lớn Hơn?</span>
+            <span id="cmpToast" class="bonus-toast" aria-live="polite"></span>
+          </div>
+          <p class="cmp-instruction">Bấm chọn bên có <strong>GIÁ TRỊ LỚN HƠN</strong> (hoặc nhấn phím <strong>← / →</strong>):</p>
+          <div class="cmp-grid">
+            <button id="btnCmpLeft" class="cmp-card" type="button"></button>
+            <div class="cmp-vs">VS</div>
+            <button id="btnCmpRight" class="cmp-card" type="button"></button>
+          </div>
+          <div id="cmpFeedback" class="dictation-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- GAME RESULT SCREEN -->
+      <div id="gameResult" class="game-result" hidden>
+        <div class="result-card">
+          <div id="resultStars" class="result-stars">⭐⭐⭐</div>
+          <h2 id="resultTitle" class="result-title">Xuất sắc!</h2>
+          <p id="resultSub" class="muted">Phản xạ cực kỳ ấn tượng!</p>
+
+          <div id="newRecordBadge" class="record-badge" hidden>🏆 KỶ LỤC MỚI!</div>
+
+          <div class="result-stats">
+            <div class="r-stat">
+              <span>Tổng điểm</span>
+              <strong id="resScore">0</strong>
+            </div>
+            <div class="r-stat">
+              <span>Trả lời đúng</span>
+              <strong id="resCorrect">0/0</strong>
+            </div>
+            <div class="r-stat">
+              <span>Combo cao nhất</span>
+              <strong id="resCombo">0</strong>
+            </div>
+            <div class="r-stat">
+              <span>Tốc độ TB</span>
+              <strong id="resSpeed">0.0s</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btnPlayAgain" class="start-game-btn" type="button">🔄 Chơi lại ngay</button>
+            <button id="btnChangeLevel" class="outline-btn" type="button">🎚️ Đổi chủ đề / game</button>
+            <button id="btnReviewCore" class="ghost-btn" type="button">📖 Ôn lại số quan trọng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-kien-hoc-tap.jpg" alt="Kiến Học Tập" class="footer-logo" />
+        <span><strong>Kiến Học Tập</strong> — Học số đếm, toán học, đời sống &amp; luyện phản xạ Tiếng Trung</span>
+      </div>
+      <span class="muted">Phím tắt: <strong>1–4</strong> (Trắc nghiệm), <strong>Enter</strong> (Tự viết), <strong>← / →</strong> (Đúng/Sai &amp; So sánh).</span>
+    </div>
+  </footer>
+
+  <script src="numbers-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
