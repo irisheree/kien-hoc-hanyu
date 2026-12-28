@@ -244,7 +244,7 @@
       'background:#134f93;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px/1.3 "Be Vietnam Pro",system-ui,sans-serif;transition:.25s;box-shadow:0 6px 24px rgb(19 79 147 / .3)}' +
       '#kht-tb.hien{opacity:1;transform:translate(-50%,0)}';
     document.head.appendChild(s);
-    if (!document.getElementById('kht-nut')) {
+    if (!document.getElementById('kht-nut') && khoa !== 'kien-viet-hanyu' && khoa !== 'kien-hoc-dem-so') {
       var a = document.createElement('a');
       a.id = 'kht-nut'; a.href = '/kien-hoc-hanyu/'; a.title = 'Về trang chủ Kiến Học Tập';
       a.innerHTML = '<img src="/kien-hoc-hanyu/logo-kien.png" alt=""><span>Trang chủ</span>';
