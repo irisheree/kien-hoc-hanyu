@@ -486,6 +486,7 @@
     var sao = saoNgay(d, dn), xpNgay = chinh.reduce(function (a, v) { return a + xpViec(v); }, 0) + (d.trum ? 100 : 30);
     var tgChu = phut >= 60 ? Math.floor(phut / 60) + 'h' + (phut % 60 ? ('0' + phut % 60).slice(-2) : '') : phut + "'";
     var pct = Math.round(soXong / Math.max(1, dsViec.length) * 100);
+    if (laHomNay) { var _hz = doc('kht_hub_zh', {}) || {}; _hz.todayDate = ngayCuaTs(Date.now()); _hz.todayDone = soXong; _hz.todayTotal = dsViec.length; _hz.ts = Date.now(); ghi('kht_hub_zh', _hz); }
     var nutBan = laHomNay && !xongNgay ? (ban ? '<button class="chip-nut on" id="banTat" title="Hiện đủ các trạm">😮‍💨 Ngày bận · bỏ</button>' : '<button class="chip-nut" id="banBat" title="Chỉ học bản tối thiểu ~45 phút, mai học tiếp ngày này">😮‍💨 Hôm nay bận?</button>') : '';
     var hien = dsViec.concat(ban ? [] : tuyChon);
     var veTram = function (v, i) {
@@ -663,6 +664,17 @@
       ['🥇', 'Xong HSK 5', 'Vượt hết giai đoạn 3', xongChang('c5')],
       ['🏆', 'Sẵn sàng thi', 'Xong 6 tuần luyện đề', xongChang('de')]
     ];
+    var _prevHub = doc('kht_hub_zh', {}) || {};
+    ghi('kht_hub_zh', {
+      doneDays: xongNgay,
+      totalDays: ds.length,
+      pct: ds.length ? Math.round(xongNgay / ds.length * 100) : 0,
+      streak: chuoi,
+      todayDate: _prevHub.todayDate || null,
+      todayDone: _prevHub.todayDone || 0,
+      todayTotal: _prevHub.todayTotal || 0,
+      ts: Date.now()
+    });
     return { xp: xp, sao: sao, cap: cap, ten: DANH_HIEU[Math.min(cap - 1, DANH_HIEU.length - 1)], phan: (xp - xpCap) / (xpSau - xpCap) * 100, conXp: xpSau - xp, chuoi: chuoi, xongNgay: xongNgay, huyHieu: HH };
   }
   function theNguoiChoi(gon) {
