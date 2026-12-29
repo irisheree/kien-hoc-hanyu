@@ -520,26 +520,33 @@ function chayOn(ten, ds, opt) {
     if (q.kieu === 'go') { // gõ chữ Hán (ôn từ – nhớ chủ động)
       moHop(dauHop + `<div class="qz-hoi" style="padding-bottom:10px"><small class="mo">${q.loai}</small>${q.hoi}
         <div class="gm-go"><input id="gmGo" class="zh" autocomplete="off" placeholder="Gõ chữ Hán (bộ gõ pinyin)…"><button class="nut nho" id="gmGoKt">Kiểm tra</button></div>
-        ${q.py ? `<button class="lk" id="gmGoPy" type="button">💡 Gợi ý pinyin</button>` : ''}</div><div id="gmGiai"></div>`);
+        <div style="display:flex;gap:12px;justify-content:center;align-items:center;margin-top:6px;flex-wrap:wrap">
+          <button class="lk" id="gmGoLoa" type="button">🔊 Nghe từ</button>
+          ${q.py ? `<button class="lk" id="gmGoPy" type="button">💡 Gợi ý pinyin</button>` : ''}
+        </div></div><div id="gmGiai"></div>`);
       const o = $('gmGo'); o.focus();
       const chuan = s => String(s || '').replace(/[\s，。！？、,.!?…·]/g, '');
+      if ($('gmGoLoa')) $('gmGoLoa').onclick = () => doc(q.dapAn);
       if ($('gmGoPy')) $('gmGoPy').onclick = function () { this.outerHTML = `<span class="py">${esc(q.py)}</span>`; };
       const kt = () => {
         if (!o.value.trim()) return;
         const dg = chuan(o.value) === chuan(q.dapAn);
         o.disabled = true; $('gmGoKt').disabled = true; o.classList.add(dg ? 'dung' : 'sai');
         $('gmGiai').innerHTML = `<div class="gm-giai ${dg ? 'dung' : 'sai'}">${dg ? '✓ Chính xác!' : '✗ Đáp án:'} <b class="zh">${esc(q.dapAn)}</b> ${esc(q.py || '')}</div>`;
+        doc(q.dapAn);
         tiep(dg, dg ? 1300 : 3400);
       };
       $('gmGoKt').onclick = kt; o.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) kt(); };
       return;
     }
-    moHop(dauHop + `<div class="qz-hoi" style="padding-bottom:12px"><small class="mo">${q.loai}</small>${q.nguon || ''}${q.hoi}${goiY(q)}</div>
+    moHop(dauHop + `<div class="qz-hoi" style="padding-bottom:12px"><small class="mo">${q.loai}</small>${q.nguon || ''}${q.hoi}${q.srs ? `<div style="margin-top:6px"><button class="lk" id="gmChonLoa" type="button">🔊 Nghe phát âm</button></div>` : ''}${goiY(q)}</div>
       <div class="qz-chon">${q.chon.map((c, k) => `<button data-c="${k}">${q.zhChon ? `<span class="zh">${esc(c)}</span>` : esc(c)}</button>`).join('')}</div><div id="gmGiai"></div>`);
+    if ($('gmChonLoa') && q.srs) $('gmChonLoa').onclick = () => doc(q.srs);
     hn().querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
       const k = +b.dataset.c, dg = k === q.dung;
       hn().querySelectorAll('[data-c]').forEach((x, j) => { x.disabled = true; if (j === q.dung) x.classList.add('dung'); else if (j === k) x.classList.add('sai'); });
       if (q.giai && !het) $('gmGiai').innerHTML = `<div class="gm-giai ${dg ? 'dung' : 'sai'}">${q.giai}</div>`;
+      if (q.srs) doc(q.srs);
       tiep(dg, het ? (dg ? 350 : 1100) : dg ? 1500 : 3200);
     });
   };
@@ -975,12 +982,15 @@ function cauSrs(w, pool) {
 function moSrs() {
   PHIEN++;
   if (!window.KHT_SRS) return thongBao('Chưa tải được lịch ôn từ.');
-  const den = tron(window.KHT_SRS.denHan()).slice(0, 30), tat = window.KHT_SRS.tatCa(), pool = Object.keys(tat).map(z => ({ zh: z, py: tat[z].py, vi: tat[z].vi }));
-  if (!den.length) { moHop(`<div class="hop-dau"><h3>🧠 Ôn từ theo lịch</h3>${nutDong}</div><div class="qz-ket">${kien(true, 90)}<p>Hôm nay không có từ đến hạn ôn ✓</p><p class="mo">Đang theo dõi ${pool.length} từ. Từ mới của mỗi bài tự vào lịch khi bạn xong trạm "Từ mới".</p><button class="nut" data-dong>Xong</button></div>`); danhDauNop('srs/' + ngaySo()); return; }
+  const den = tron(window.KHT_SRS.denHan()).sort((a, b) => (a.lv - b.lv) || (a.lan - b.lan)).slice(0, 30), tat = window.KHT_SRS.tatCa(), pool = Object.keys(tat).map(z => ({ zh: z, py: tat[z].py, vi: tat[z].vi }));
+  if (!den.length) { moHop(`<div class="hop-dau"><h3>🧠 Ôn từ theo lịch</h3>${nutDong}</div><div class="qz-ket">${kien(true, 90)}<p>Hôm nay không có từ đến hạn ôn ✓</p><p class="mo">Đang theo dõi ${pool.length} từ. Từ mới của mỗi bài tự vào lịch khi bạn xong trạm "Từ mới" hoặc hoàn thành ải Luyện Viết.</p><button class="nut" data-dong>Xong</button></div>`); danhDauNop('srs/' + ngaySo()); return; }
   chayOn('🧠 Ôn từ theo lịch · ' + den.length + ' từ', den.map(w => cauSrs(w, pool)), { xong: (dung, tong) => {
     danhDauNop('srs/' + ngaySo());
+    const conLai = window.KHT_SRS.denHan().length;
     moHop(`<div class="hop-dau"><h3>🧠 Ôn từ theo lịch</h3>${nutDong}</div><div class="qz-ket">${kien(dung >= tong * .8, 100)}<div><b>${dung}/${tong}</b></div>
-      <p class="mo">Từ đúng được hẹn ôn lại xa hơn (3 → 7 → 14 → 30 ngày…), từ sai hỏi lại ngày mai.</p><button class="nut" data-dong>Xong</button></div>`);
+      <p class="mo">Từ đúng được hẹn ôn lại xa hơn (3 → 7 → 14 → 30 ngày…), từ sai hỏi lại ngày mai.${conLai ? `<br>Vẫn còn <b>${conLai}</b> từ đến hạn hôm nay.` : ''}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${conLai ? `<button class="nut" id="srsTiep">🧠 Ôn tiếp ${Math.min(30, conLai)} từ nữa</button>` : ''}<button class="nut${conLai ? ' phu' : ''}" data-dong>Xong</button></div></div>`);
+    if ($('srsTiep')) $('srsTiep').onclick = moSrs;
   } });
 }
 // ⚡ 5 phút rảnh: 10 thẻ trộn ngẫu nhiên đủ loại – từ đến hạn, từ ⭐, câu sai, từ trong bài, điền từ, ngữ pháp, sắp xếp, dịch câu

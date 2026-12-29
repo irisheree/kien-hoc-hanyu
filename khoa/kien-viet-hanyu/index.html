@@ -3662,9 +3662,20 @@
           if (!battle.srsMode && battle.pack) {
             state.packStars[battle.pack.id] = Math.max(state.packStars[battle.pack.id] || 0, stars);
             try {
+              const now = Date.now();
               const dn = JSON.parse(localStorage.getItem('kht_da_nop') || '{}');
-              dn['vietchu/' + battle.pack.id] = Date.now();
+              dn['vietchu/' + battle.pack.id] = now;
               localStorage.setItem('kht_da_nop', JSON.stringify(dn));
+              const srs = JSON.parse(localStorage.getItem('kht_srs') || '{}') || {};
+              const ngay = Math.floor((now + 7 * 3600e3) / 864e5);
+              let added = 0;
+              (battle.pack.words || []).forEach(wd => {
+                const zh = String(wd.w || '').trim();
+                if (!zh || srs[zh] || !/[\u3400-\u9fff]/.test(zh)) return;
+                srs[zh] = { py: String(wd.p || '').trim(), vi: String(wd.m || '').split(/[;；]/)[0].trim(), lv: 0, han: ngay + 1, lan: 0, n: battle.pack.id };
+                added++;
+              });
+              if (added) localStorage.setItem('kht_srs', JSON.stringify(srs));
             } catch {}
           }
         }
