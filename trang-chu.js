@@ -65,8 +65,23 @@
     if (kieu === 'sets') return V(id + ':qln', '🎙️', 'Luyện đề HSKK ' + tenCap + ' · 1 bộ đề', 'Quay là nói (HSKK ' + tenCap + '): làm trọn 1 bộ đề thi HSKK, bấm giờ, ghi âm & xem lại bài nói', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=sets&lv=' + lv, phut || 30, { kn: { noi: 1 } });
     return V(id + ':qln', '🎙️', 'Quay là nói · Topic ' + tenCap, 'Quay 3–5 topic đời thường, nói theo đồng hồ 20–25 phút, ghi âm & xem gợi ý', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=day&lv=' + lv, phut || 20, { kn: { noi: 1 } });
   };
-  var sVietChu = function (id, packSo) {
-    return V(id + ':vietchu', '🖌️', 'Luyện Viết Chữ Hán · 1 ải (Pack #' + packSo + ')', 'Thư Pháp Chiến Ký HSK 3.0: hoàn thành 1 ải mới + ôn các chữ 📌 Cần ôn (tự đồng bộ từ ⭐ Từ khó)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/', 15, { kn: { viet: 1 } });
+  var tenPackHsk = function (n) {
+    var caps = [['HSK 1', 11], ['HSK 2', 15], ['HSK 3', 20], ['HSK 4', 20], ['HSK 5', 22], ['HSK 6', 23], ['HSK 7–9', 113]];
+    var con = n;
+    for (var i = 0; i < caps.length; i++) {
+      if (con <= caps[i][1]) return caps[i][0] + ' · Ải ' + con;
+      con -= caps[i][1];
+    }
+    return 'Pack #' + n;
+  };
+  var sVietChu = function (id, packSo, baiInfo) {
+    if (baiInfo) {
+      var tenBai = 'HSK ' + baiInfo.cap + ' · Bài ' + baiInfo.so + (baiInfo.tenZh ? ' · ' + baiInfo.tenZh : '');
+      var uBai = '/kien-hoc-hanyu/khoa/kien-viet-hanyu/?bai=' + encodeURIComponent(baiInfo.khoa + '/' + baiInfo.duongDan) + '&ten=' + encodeURIComponent(tenBai);
+      return V(id + ':vietchu', '🖌️', 'Luyện Viết · Từ mới Bài ' + baiInfo.so, 'Thư Pháp Chiến Ký: viết trọn bộ từ mới Bài ' + baiInfo.so + ' vừa học + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', uBai, 15, { kn: { viet: 1 } });
+    }
+    var tenPk = tenPackHsk(packSo);
+    return V(id + ':vietchu', '🖌️', 'Luyện Viết Chữ Hán · ' + tenPk, 'Thư Pháp Chiến Ký HSK 3.0: hoàn thành ' + tenPk + ' + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/?pack=' + packSo, 15, { kn: { viet: 1 } });
   };
   var SO_LICH = [
     ['Số 0 → 1.000', 'Học & nghe đọc: 1–10, 1–100, 1–1.000 → chơi 1 ván game phản xạ'],
@@ -106,7 +121,10 @@
         var vtChen = d.viec.findIndex(function (v) { return v.onCuoi || v.tuyChon; });
         if (vtChen < 0) vtChen = d.viec.length;
         var tramNoi = sQuayNoi(baseId, capNoi, kieuNoi, kieuNoi === 'day' ? 20 : (kieuNoi === 'part' ? 25 : 30));
-        var tramViet = sVietChu(baseId, ++packViet);
+        var laHocBai = (d.loai === 'hoc' && d.bai && d.c && !/^Luyện bài /.test(d.ten || ''));
+        var tramViet = laHocBai
+          ? sVietChu(baseId, 0, { khoa: d.c.sgk, duongDan: d.bai.duongDan, cap: d.cap, so: d.bai.so, tenZh: d.bai.tenZh || '' })
+          : sVietChu(baseId, ++packViet, null);
         d.viec.splice(vtChen, 0, tramNoi, tramViet);
       }
       ds.push(d); dem++;
