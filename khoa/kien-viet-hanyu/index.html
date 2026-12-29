@@ -2588,7 +2588,8 @@
         }
         const pk = sgkPackCache[pkId];
         if (!currentLevel || !currentLevel.isSgk) {
-          currentLevel = { id: khoaId, isSgk: true, name: 'SGK ' + khoaId.toUpperCase(), packs: [pk] };
+          var tenCapSgk = khoaId.replace(/^sgk-hsk/i, 'HSK ');
+          currentLevel = { id: khoaId, isSgk: true, name: 'SGK ' + tenCapSgk, bossEmoji: '📖', bossName: 'Thủ Lĩnh SGK ' + tenCapSgk, packs: [pk] };
         }
         currentPack = pk;
         document.getElementById('pack-search-input').value = '';
@@ -3660,6 +3661,11 @@
           state.bossDefeats++;
           if (!battle.srsMode && battle.pack) {
             state.packStars[battle.pack.id] = Math.max(state.packStars[battle.pack.id] || 0, stars);
+            try {
+              const dn = JSON.parse(localStorage.getItem('kht_da_nop') || '{}');
+              dn['vietchu/' + battle.pack.id] = Date.now();
+              localStorage.setItem('kht_da_nop', JSON.stringify(dn));
+            } catch {}
           }
         }
         state.totalScore += battle.score;

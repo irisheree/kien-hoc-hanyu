@@ -65,23 +65,23 @@
     if (kieu === 'sets') return V(id + ':qln', '🎙️', 'Luyện đề HSKK ' + tenCap + ' · 1 bộ đề', 'Quay là nói (HSKK ' + tenCap + '): làm trọn 1 bộ đề thi HSKK, bấm giờ, ghi âm & xem lại bài nói', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=sets&lv=' + lv, phut || 30, { kn: { noi: 1 } });
     return V(id + ':qln', '🎙️', 'Quay là nói · Topic ' + tenCap, 'Quay 3–5 topic đời thường, nói theo đồng hồ 20–25 phút, ghi âm & xem gợi ý', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=day&lv=' + lv, phut || 20, { kn: { noi: 1 } });
   };
-  var tenPackHsk = function (n) {
-    var caps = [['HSK 1', 11], ['HSK 2', 15], ['HSK 3', 20], ['HSK 4', 20], ['HSK 5', 22], ['HSK 6', 23], ['HSK 7–9', 113]];
+  var HSK_PACKS = [['hsk1', 'HSK 1', 11], ['hsk2', 'HSK 2', 15], ['hsk3', 'HSK 3', 20], ['hsk4', 'HSK 4', 20], ['hsk5', 'HSK 5', 22], ['hsk6', 'HSK 6', 23], ['hsk7_9', 'HSK 7–9', 113]];
+  var infoPackHsk = function (n) {
     var con = n;
-    for (var i = 0; i < caps.length; i++) {
-      if (con <= caps[i][1]) return caps[i][0] + ' · Ải ' + con;
-      con -= caps[i][1];
+    for (var i = 0; i < HSK_PACKS.length; i++) {
+      if (con <= HSK_PACKS[i][2]) return { id: HSK_PACKS[i][0] + '_p' + con, ten: HSK_PACKS[i][1] + ' · Ải ' + con };
+      con -= HSK_PACKS[i][2];
     }
-    return 'Pack #' + n;
+    return { id: 'pack_' + n, ten: 'Pack #' + n };
   };
   var sVietChu = function (id, packSo, baiInfo) {
     if (baiInfo) {
       var tenBai = 'HSK ' + baiInfo.cap + ' · Bài ' + baiInfo.so + (baiInfo.tenZh ? ' · ' + baiInfo.tenZh : '');
       var uBai = '/kien-hoc-hanyu/khoa/kien-viet-hanyu/?bai=' + encodeURIComponent(baiInfo.khoa + '/' + baiInfo.duongDan) + '&ten=' + encodeURIComponent(tenBai);
-      return V(id + ':vietchu', '🖌️', 'Luyện Viết · Từ mới Bài ' + baiInfo.so, 'Thư Pháp Chiến Ký: viết trọn bộ từ mới Bài ' + baiInfo.so + ' vừa học + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', uBai, 15, { kn: { viet: 1 } });
+      return V(id + ':vietchu', '🖌️', 'Luyện Viết · Từ mới Bài ' + baiInfo.so, 'Thư Pháp Chiến Ký: viết trọn bộ từ mới Bài ' + baiInfo.so + ' vừa học + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', uBai, 15, { nop: 'vietchu/sgk:' + baiInfo.khoa + ':' + baiInfo.duongDan, kn: { viet: 1 } });
     }
-    var tenPk = tenPackHsk(packSo);
-    return V(id + ':vietchu', '🖌️', 'Luyện Viết Chữ Hán · ' + tenPk, 'Thư Pháp Chiến Ký HSK 3.0: hoàn thành ' + tenPk + ' + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/?pack=' + packSo, 15, { kn: { viet: 1 } });
+    var pk = infoPackHsk(packSo);
+    return V(id + ':vietchu', '🖌️', 'Luyện Viết Chữ Hán · ' + pk.ten, 'Thư Pháp Chiến Ký HSK 3.0: hoàn thành ' + pk.ten + ' + ôn 📌 Cần ôn (tự đồng bộ ⭐ Từ khó)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/?pack=' + packSo, 15, { nop: 'vietchu/' + pk.id, kn: { viet: 1 } });
   };
   var SO_LICH = [
     ['Số 0 → 1.000', 'Học & nghe đọc: 1–10, 1–100, 1–1.000 → chơi 1 ván game phản xạ'],
@@ -251,7 +251,6 @@
         ngayBai(c, Y, [
           V(idL + ':sbt', '✏️', 'Sách bài tập bài ' + soTen, 'Làm đủ nghe – đọc – viết, nộp xong xem giải thích câu sai', '', 30 * cap2.length, { kn: { nghe: .35, doc: .35, viet: .3 }, con: tr.map(function (x) { return x.sbt; }).filter(Boolean) }),
           V(idL + ':viet', '✍️', 'Luyện viết đoạn văn · bài ' + soTen, 'Mỗi bài một đoạn, gõ máy, dùng các từ cho sẵn', '', 20 * cap2.length, { kn: { viet: 1 }, con: tr.map(function (x, j) { return C(x.viet.id, 'Đoạn văn bài ' + cap2[j].so, x.viet.url, { nop: x.viet.nop, viet: x.viet.viet }); }) }),
-          sHskk(idL, tr[tr.length - 1].nguon, 20),
           sDoc(idL, c.cap, c.cap >= 5),
           sOnCuoi(idL, c.cap)
         ].concat(tr[tr.length - 1].them), 'Luyện bài ' + soTen + ' · bài tập, viết, nói', cap2.map(function (b) { return { c: c, b: b }; }));
@@ -284,19 +283,13 @@
     // Căn tròn tuần trước khi sang GĐ4 để mỗi tuần luyện đề luôn liền mạch: Làm đề → Chữa đề → Kỹ năng (×2) → Ôn tổng
     if (dem % 6 !== 0) { if (dem % 6 >= 4) onTong('c5'); dem = 0; }
     // ===== Giai đoạn 4 · Luyện đề HSK 5 + HSKK (6 tuần) =====
-    var nguonDe = function (t, k) {
-      var cG = (CAP5 && CAP5.bai.length) ? CAP5 : (CAP4 && CAP4.bai.length) ? CAP4 : CAP3;
-      if (!cG || !cG.bai.length) return { khoa: 'sgk-hsk5', duongDan: '', cap: 5 };
-      var b = cG.bai[(t * 6 + k) % cG.bai.length];
-      return { khoa: cG.sgk, duongDan: b.duongDan, cap: cG.cap };
-    };
     for (var t = 1; t <= 6; t++) {
       for (var k = 1; k <= 6; k++) {
         var id = 'de:' + t + ':' + k, loai = k === 1 || k === 4 ? 'de' : k === 2 || k === 5 ? 'chua' : 'kn', v;
         var vietDe = sViet(id, { loai: 'de', cap: 5 }, 'Viết đoạn văn dạng đề', 'Dùng đủ 5 từ cho sẵn, ~100 chữ, bấm giờ 15 phút', 20);
-        if (loai === 'de') v = [V(id + ':de', '🏁', 'Làm 1 đề HSK 5 đúng giờ', 'Đề bạn có (PDF/giấy/máy) hoặc HSK Sample Tests của Mandarin Bean. Làm liền một mạch, không tra cứu', MB_DE, 125, { ngoai: 1, kn: { nghe: .35, doc: .35, viet: .3 } }), sHskk(id, nguonDe(t, k), 30), sOnCuoi(id, 5)];
-        else if (loai === 'chua') v = [V(id + ':chua', '📒', 'Chữa đề hôm qua', 'Từng câu sai: vì sao sai, từ mới bấm ☆, câu ngữ pháp sai → xem lại chủ điểm', MB_DE, 60, { ngoai: 1, kn: { doc: .5, nghe: .5 } }), vietDe, sDoc(id, 5, true), sHskk(id, nguonDe(t, k), 30), sOnCuoi(id, 5)];
-        else v = [V(id + ':nghe', '🎧', 'Nghe HSK 5', 'Mandarin Bean HSK 5: 2 bài, nghe không nhìn chữ, tóm tắt ý chính', MB(5), 30, { ngoai: 1, kn: { nghe: 1 } }), sDoc(id, 5, true), vietDe, sHskk(id, nguonDe(t, k), 30),
+        if (loai === 'de') v = [V(id + ':de', '🏁', 'Làm 1 đề HSK 5 đúng giờ', 'Đề bạn có (PDF/giấy/máy) hoặc HSK Sample Tests của Mandarin Bean. Làm liền một mạch, không tra cứu', MB_DE, 125, { ngoai: 1, kn: { nghe: .35, doc: .35, viet: .3 } }), sOnCuoi(id, 5)];
+        else if (loai === 'chua') v = [V(id + ':chua', '📒', 'Chữa đề hôm qua', 'Từng câu sai: vì sao sai, từ mới bấm ☆, câu ngữ pháp sai → xem lại chủ điểm', MB_DE, 60, { ngoai: 1, kn: { doc: .5, nghe: .5 } }), vietDe, sDoc(id, 5, true), sOnCuoi(id, 5)];
+        else v = [V(id + ':nghe', '🎧', 'Nghe HSK 5', 'Mandarin Bean HSK 5: 2 bài, nghe không nhìn chữ, tóm tắt ý chính', MB(5), 30, { ngoai: 1, kn: { nghe: 1 } }), sDoc(id, 5, true), vietDe,
           V(id + ':yeu', '📉', 'Chủ điểm yếu', 'Dịch 15 câu đúng các chủ điểm hay sai', '#/on-tap/yeu', 25, { kn: { dich: 1 } }), sOnCuoi(id, 5)];
         them({ cap: 5, loai: loai === 'de' ? 'thi' : 'on', trum: loai === 'de' ? 1 : 0, ma: id, ten: loai === 'de' ? 'Đề HSK 5 · tuần ' + t : loai === 'chua' ? 'Chữa đề + viết + nói' : 'Kỹ năng: nghe, đọc, viết, nói', viec: v }, 'de');
       }
@@ -626,14 +619,16 @@
     });
     var kv = doc('kien_hsk3_duel_v1', {}) || {};
     var vChu = Object.keys(kv.masteredWords || {}).length;
-    var vAi = Object.keys(kv.packStars || {}).length;
+    var pkKeys = Object.keys(kv.packStars || {});
+    var vAi = pkKeys.filter(function (k) { return k.indexOf('sgk:') !== 0; }).length;
+    var vBai = pkKeys.length - vAi;
     var hs = doc('kien_highscores', {}) || {}, sGame = 0, sCao = 0;
     Object.keys(hs).forEach(function (k) { var v = +hs[k] || 0; if (v > 0) { sGame++; if (v > sCao) sCao = v; } });
     var dn = DA_NOP();
     ['quay-la-noi/', 'kien-viet-hanyu/', 'kien-hoc-dem-so/'].forEach(function (k) { if (dn[k]) qNgay[ngayCuaTs(dn[k])] = 1; });
     return {
       qln: { de: qDe, luot: qLuot },
-      viet: { chu: vChu, ai: vAi, boss: kv.bossDefeats || 0 },
+      viet: { chu: vChu, ai: vAi, bai: vBai, boss: kv.bossDefeats || 0 },
       so: { game: sGame, cao: sCao },
       ngay: qNgay
     };
@@ -1270,7 +1265,7 @@
   function veCacMuc() {
     var hn = ST ? ngayHienTai() : null, ds = ST ? dsNgay() : [], x = ST ? demXong(ds) : 0, gn = baiGanNhat(), cc = duLieuCongCu();
     var soNoi = cc.qln.de || cc.qln.luot ? ('Đã luyện ' + cc.qln.de + ' đề · ' + cc.qln.luot + ' lượt nói →') : 'HSK 3–6 · HSKK →';
-    var soViet = cc.viet.chu || cc.viet.ai ? ('Đã thuộc ' + cc.viet.chu + ' chữ · ' + cc.viet.ai + '/224 ải →') : 'HSK 1–9 · 224 ải →';
+    var soViet = (cc.viet.chu || cc.viet.ai || cc.viet.bai) ? ('Đã thuộc ' + cc.viet.chu + ' chữ · ' + cc.viet.ai + '/224 ải' + (cc.viet.bai ? ' · ' + cc.viet.bai + ' bài SGK' : '') + ' →') : 'HSK 1–9 · 224 ải & bài SGK →';
     var soDem = cc.so.game ? ('Đã chơi ' + cc.so.game + ' chế độ · Cao nhất ' + cc.so.cao + ' →') : 'Tiếng Trung · 6 game →';
     var html = '<section class="hoc-hero"><img src="/kien-hoc-hanyu/logo-kien.png" alt=""><div class="hh-chu"><small>你好！Chào bạn 👋</small><h1>Hôm nay học gì nào?</h1>' +
       (ST ? '<p>🗺️ Lộ trình: ' + (hn ? '<b>Ngày ' + hn.so + '</b> · ' + esc(hn.ten) : 'đã hoàn thành 🎉') + ' · xong ' + x + '/' + ds.length + ' ngày</p>' + thanh(ds.length ? x / ds.length * 100 : 0)
