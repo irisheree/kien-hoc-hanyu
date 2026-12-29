@@ -58,6 +58,26 @@
   var conDich = function (id, cap, g, so, chieu, ten) { var q = qDich(id, cap, g, so, chieu); return C(id, ten, '/kien-hoc-hanyu/khoa/luyen-dich/' + q, { nop: 'luyen-dich/' + q }); };
   var sNoi = function (id, ten, mo, nguon, che, phut, them) { nguon.che = che; var v = V(id, '🎙️', ten, mo, '#/noi/' + encodeURIComponent(id), phut, { noi: nguon, nop: 'noi/' + id, kn: { noi: 1 } }); for (var k in them || {}) v[k] = them[k]; return v; };
   var sHskk = function (id, nguon, phut) { return sNoi(id + ':hskk', 'Luyện nói HSKK', 'Nghe câu → nhắc lại không nhìn chữ; nói 2 phút theo chủ đề bài, có ghi âm', nguon, 'hskk', phut || 15); };
+  var sQuayNoi = function (id, cap, kieu, phut) {
+    var lv = cap <= 3 ? 'b' : cap === 4 ? 'i' : 'a';
+    var tenCap = cap <= 3 ? 'Sơ cấp' : cap === 4 ? 'Trung cấp' : 'Cao cấp';
+    if (kieu === 'part') return V(id + ':qln', '🎙️', 'Luyện nói HSKK ' + tenCap + ' · theo phần', 'Quay là nói (HSKK ' + tenCap + '): luyện từng dạng bài Nghe nói lại / Tả tranh / Trả lời, ghi âm & so bài mẫu', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=part&lv=' + lv, phut || 25, { kn: { noi: 1 } });
+    if (kieu === 'sets') return V(id + ':qln', '🎙️', 'Luyện đề HSKK ' + tenCap + ' · 1 bộ đề', 'Quay là nói (HSKK ' + tenCap + '): làm trọn 1 bộ đề thi HSKK, bấm giờ, ghi âm & xem lại bài nói', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=sets&lv=' + lv, phut || 30, { kn: { noi: 1 } });
+    return V(id + ':qln', '🎙️', 'Quay là nói · Topic ' + tenCap, 'Quay 3–5 topic đời thường, nói theo đồng hồ 20–25 phút, ghi âm & xem gợi ý', '/kien-hoc-hanyu/khoa/quay-la-noi/?tab=day&lv=' + lv, phut || 20, { kn: { noi: 1 } });
+  };
+  var sVietChu = function (id, packSo) {
+    return V(id + ':vietchu', '🖌️', 'Luyện Viết Chữ Hán · 1 ải (Pack #' + packSo + ')', 'Thư Pháp Chiến Ký HSK 3.0: hoàn thành 1 ải mới + ôn các chữ 📌 Cần ôn (tự đồng bộ từ ⭐ Từ khó)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/', 15, { kn: { viet: 1 } });
+  };
+  var SO_LICH = [
+    ['Số 0 → 1.000', 'Học & nghe đọc: 1–10, 1–100, 1–1.000 → chơi 1 ván game phản xạ'],
+    ['Hàng vạn (万), ức (亿) & 99 tỷ', 'Nắm chắc quy tắc 4 chữ số: 1K–1 Triệu, 1Tr–1 Tỷ, 100Tr–99 Tỷ'],
+    ['Số âm, nhiệt độ, thập phân & phân số', 'Học & chơi phản xạ: Số âm, Nhiệt độ & Góc, Số thập phân, Phân số'],
+    ['Phần trăm, thứ tự, đo lường & phép tính', 'Học & chơi phản xạ: Phần trăm (%), Số thứ tự, Đo lường, Tính nhẩm (+−×÷), Lũy thừa & La Mã'],
+    ['Ngày tháng, năm & giờ giấc', 'Trọng tâm Nghe HSK: Ngày tháng năm, Năm, Giờ giấc → luyện phản xạ nhanh'],
+    ['Giá tiền, số ĐT, tầng & số phòng', 'Trọng tâm đời sống: Giá tiền, Số điện thoại (yāo), Tầng & Số phòng'],
+    ['Tỉ lệ, giảm giá, số lần & ước lượng', 'Học & luyện: Tỉ số & Tỉ lệ, Số lần (1×, 2×), Giảm giá (打折), Khoảng & Ước lượng'],
+    ['Luyện Bẫy & Tổng hợp 6 game phản xạ', 'Hoàn thành toàn bộ Học Đếm Số: Luyện Bẫy + Tổng hợp Toán & Tổng hợp Đời sống']
+  ];
   var sViet = function (id, viet, ten, mo, phut) { return V(id + ':viet', '✍️', ten, mo, '#/viet/' + encodeURIComponent(id + ':viet'), phut || 20, { nop: 'viet/' + id + ':viet', viet: viet, kn: { viet: 1 } }); };
   var sDoc = function (id, cap, tinhGio) { return V(id + ':doc', '🎧', tinhGio ? 'Đọc – nghe tính giờ' : 'Nghe – đọc ngoài giáo trình', 'Mandarin Bean HSK ' + cap + (tinhGio ? ': chọn 1 bài, bấm giờ đọc hiểu (≤ 5 phút), rồi nghe 2 lượt không nhìn chữ' : ': chọn 1 bài, nghe 2 lượt không nhìn chữ → đọc to. Từ lạ thì ghi lại'), MB(cap), 20, { ngoai: 1, kn: { nghe: .5, doc: .5 } }); };
   // 🔁 Ôn cuối ngày: nội dung tính lúc hiển thị (từ đến hạn, câu sai đến hạn, ôn cách quãng ngữ pháp, từ cũ HSK 1–2)
@@ -69,13 +89,27 @@
   ]; };
 
   function dungNgay() {
-    var ds = [], dem = 0, tuan = 0, vtTu = 0, gTuan = [], baiTuan = [], gHet = [];
+    var ds = [], dem = 0, tuan = 0, vtTu = 0, vtSo = 0, packViet = 0, gTuan = [], baiTuan = [], gHet = [];
     var capCua = function (n) { return LT.cap.filter(function (c) { return c.cap === n; })[0]; };
     var CAP3 = capCua(3), CAP4 = capCua(4), CAP5 = capCua(5);
     var baiCu = [], npCu = [], mocNp = 0, mocBai = 0;
     var maNp = function (x) { return String(x.duongDan).split('/').pop().replace('.html', ''); };
     function them(d, chang) {
-      d.chang = chang; ds.push(d); dem++;
+      d.chang = chang;
+      var ngayTuan = (dem % 6) + 1;
+      var laThiThu = (d.loai === 'thi' && !/^de:/.test(d.ma || ''));
+      if (!laThiThu) {
+        var capNoi = d.cap || (+chang.slice(1) || 5);
+        var kieuNoi = ngayTuan === 3 ? 'part' : ngayTuan === 6 ? 'sets' : 'day';
+        var baseId = d.ma || ('d' + (ds.length + 1));
+        d.viec = d.viec.filter(function (v) { return !/:hskk$/.test(v.id); });
+        var vtChen = d.viec.findIndex(function (v) { return v.onCuoi || v.tuyChon; });
+        if (vtChen < 0) vtChen = d.viec.length;
+        var tramNoi = sQuayNoi(baseId, capNoi, kieuNoi, kieuNoi === 'day' ? 20 : (kieuNoi === 'part' ? 25 : 30));
+        var tramViet = sVietChu(baseId, ++packViet);
+        d.viec.splice(vtChen, 0, tramNoi, tramViet);
+      }
+      ds.push(d); dem++;
       (d.g || []).forEach(function (x) { if (gTuan.indexOf(x) < 0) gTuan.push(x); if (gHet.indexOf(x) < 0) gHet.push(x); });
       (d.baiTuan || (d.bai ? [{ c: d.c, b: d.bai }] : [])).forEach(function (x) { if (!baiTuan.some(function (y) { return y.b === x.b; })) baiTuan.push(x); });
       if (dem % 6 === 0) onTong(chang);
@@ -90,10 +124,11 @@
       var viec = [
         V(id + ':trum', '🐉', 'Thử thách trùm · 5 kỹ năng', 'Nghe 10 câu · đọc hiểu · dịch 10 câu · viết 1 đoạn · nói 1 phút – có điểm từng kỹ năng', '#/trum/' + encodeURIComponent(id + ':trum'), 70,
           { nop: 'trum/' + id + ':trum', trumTuan: { bai: bs, g: gTuan.slice(0, 16), cap: Math.min(cap, 5), tuan: tuan }, kn: { nghe: .2, doc: .2, dich: .2, viet: .2, noi: .2 } }),
-        V(id + ':ontuan', '🔁', 'Ôn cuối tuần', 'Câu sai cả tuần, chủ điểm yếu, từ ⭐, Kho từ 3.0' + (chang === 'c3' ? ', 30 từ HSK 1–2' : ', thành ngữ & từ dễ nhầm'), '', 45, { kn: { dich: .4, doc: .3, viet: .3 }, con: [
+        V(id + ':ontuan', '🔁', 'Ôn cuối tuần', 'Câu sai cả tuần, chủ điểm yếu, từ ⭐, ôn chữ Hán, Kho từ 3.0' + (chang === 'c3' ? ', 30 từ HSK 1–2' : ', thành ngữ & từ dễ nhầm'), '', 45, { kn: { dich: .4, doc: .3, viet: .3 }, con: [
           C(id + ':sai', 'Làm lại câu sai trong tuần', '#/on-tap/sai-hom-nay'),
           C(id + ':yeu', 'Chủ điểm yếu → dịch 15 câu', '#/on-tap/yeu'),
           C(id + ':kho', 'Ôn từ đánh dấu sao ⭐', '#/on-tap/tu-kho'),
+          C(id + ':vieton', 'Ôn chữ 📌 Cần ôn & đấu Boss (Luyện Viết Chữ Hán)', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/'),
           chang === 'c3' ? C(id + ':tucu', '30 từ HSK 1–2', '#/on-tap/tu-cu/1-2/30/' + vtTu, { nop: 'tu-cu/1-2/' + vtTu }) : C(id + ':nham', '5 thành ngữ + 1 cặp từ dễ nhầm', thanhNguTuan(tuan))
         ] })
       ];
@@ -127,7 +162,7 @@
       ds.push({ chang: chang, loai: 'on', trum: 1, ma: id, ten: 'Ôn tổng tuần ' + tuan, viec: viec, cap: cap, tuan: tuan });
       gTuan = []; baiTuan = [];
     }
-    // ===== Ngày ngữ pháp: 4 trạm =====
+    // ===== Ngày ngữ pháp: ngữ pháp + dịch + viết câu + học đếm số + kho từ + quay là nói + viết chữ Hán + ôn cuối ngày =====
     function ngayNp(chang, cap, nhan, tat, moiNgay, tuCu) {
       var soNgay = Math.ceil(tat.length / moiNgay), capTu = capCua(Math.max(3, cap));
       for (var d = 0; d < soNgay; d++) {
@@ -135,15 +170,20 @@
         var g = [].concat.apply([], phan.map(function (x) { return x.ld || [maNp(x)]; }));
         phan.forEach(function (x) { npCu.push(maNp(x)); });
         var phutNp = phan.length * (cap <= 2 ? 5 : 9);
+        var baiSo = vtSo < SO_LICH.length
+          ? V(id + ':demso', '🔢', 'Học Đếm Số (' + (vtSo + 1) + '/' + SO_LICH.length + ') · ' + SO_LICH[vtSo][0], SO_LICH[vtSo][1], '/kien-hoc-hanyu/khoa/kien-hoc-dem-so/', 15, { kn: { nghe: 1 } })
+          : V(id + ':demso', '🔢', 'Ôn phản xạ Đếm Số · Luyện Bẫy', 'Chơi 1–2 ván Luyện Bẫy hoặc Tổng hợp Đời sống để giữ tốc độ nghe số', '/kien-hoc-hanyu/khoa/kien-hoc-dem-so/', 10, { kn: { nghe: 1 } });
+        if (vtSo < SO_LICH.length) vtSo++;
         var viec = [
           V(id + ':hoc', '📘', (cap <= 2 ? 'Ôn nhanh ngữ pháp · ' : 'Học ngữ pháp · ') + phan.length + ' chủ điểm', cap <= 2 ? 'Lướt nhanh công thức & ví dụ; điểm nào quên mới làm kỹ bài tập – tick từng chủ điểm' : 'Mỗi chủ điểm: công thức, ví dụ, lỗi sai, làm phần luyện tập cuối trang – tick từng chủ điểm', '', phutNp, { kn: { doc: .6, viet: .4 },
             con: phan.map(function (x) { return C('np:' + x.duongDan, loiNp(x.ten) + (x.vi && x.vi !== loiNp(x.ten) ? ' · ' + x.vi : ''), urlKhoa('ngu-phap', x.duongDan)); }) }),
           V(id + ':dich', '🔤', 'Luyện dịch các chủ điểm hôm nay', 'Việt → Trung 15 câu + Trung → Việt 8 câu, đọc kỹ phần giảng câu sai', '', 40, { kn: { dich: 1 },
             con: [conDich(id + ':dich-vt', cap, g, 15, 'v2z', 'Việt → Trung · 15 câu'), conDich(id + ':dich-tv', cap, g, 8, 'z2v', 'Trung → Việt · 8 câu')] }),
           sViet(id, { loai: 'np', cap: cap, np: phan.map(function (x) { return loiNp(x.ten) + (x.vi ? ' (' + x.vi + ')' : ''); }) }, 'Viết 5 câu', 'Gõ bằng bàn phím pinyin, mỗi câu dùng một chủ điểm hôm nay', 15),
+          baiSo,
           sOnCuoi(id, cap, tuCu ? { caps: '1-2', n: 15, vt: vtTu } : null)
         ];
-        if (capTu && capTu.kho) viec.splice(3, 0, V(id + ':kho', '🗂️', 'Kho từ HSK 3.0 · 20 từ mới', 'Kho Chữ & Từ cấp ' + capTu.cap + ': học 20 từ mới theo thứ tự trong kho (từ của chuẩn 3.0)', urlKhoa(capTu.kho.khoa, capTu.kho.duongDan), 15, { kn: { doc: .5, viet: .5 } }));
+        if (capTu && capTu.kho) viec.splice(4, 0, V(id + ':kho', '🗂️', 'Kho từ HSK 3.0 · 20 từ mới', 'Kho Chữ & Từ cấp ' + capTu.cap + ': học 20 từ mới theo thứ tự trong kho (từ của chuẩn 3.0)', urlKhoa(capTu.kho.khoa, capTu.kho.duongDan), 15, { kn: { doc: .5, viet: .5 } }));
         if (tuCu) vtTu += 15;
         them({ cap: cap, loai: 'np', ten: nhan + ' · phần ' + (d + 1) + '/' + soNgay, viec: viec, g: g, ma: id }, chang);
       }
@@ -337,11 +377,11 @@
       '<section class="the-lon chao-mung"><h1>Lộ trình thi <u>HSK 5</u> tháng 7/2027</h1>' +
       '<p>Khoảng 3–3,5 tiếng mỗi ngày (chia sáng ~1 tiếng, tối ~2 tiếng) · 6 ngày học + 1 ngày ôn tổng mỗi tuần.</p>' +
       '<ol class="ba-buoc">' +
-      '<li><b>Giai đoạn 1 · HSK 3 (~6 tuần)</b><small>Ôn ngữ pháp HSK 1–2 → ngữ pháp HSK 3 + luyện dịch → 18 bài, mỗi bài 1 ngày: từ vựng kỹ, nghe – học thuộc – tự thuật bài khóa, ngữ pháp + dịch, viết đoạn văn. Mỗi ngày 15 từ HSK 1–2.</small></li>' +
-      '<li><b>Giai đoạn 2 · HSK 4 (~7 tuần)</b><small>Ngữ pháp HSK 4 + bổ ngữ → 20 bài: học bài X, học bài Y, rồi 1 ngày luyện X+Y (Sách bài tập, viết, HSKK, Mandarin Bean). Kho từ HSK 3.0: 30 từ mỗi bài.</small></li>' +
+      '<li><b>Giai đoạn 1 · HSK 3 (~6 tuần)</b><small>Ôn nhanh ngữ pháp HSK 1–2 + ngữ pháp HSK 3 (lồng ghép trọn bộ 8 buổi 🔢 Học Đếm Số) → 18 bài SGK: từ vựng, bài khóa, ngữ pháp + dịch, viết đoạn văn.</small></li>' +
+      '<li><b>Giai đoạn 2 · HSK 4 (~7 tuần)</b><small>Ngữ pháp HSK 4 + bổ ngữ → 20 bài theo nhịp 2 bài + 1 ngày luyện (SBT, viết, Mandarin Bean). Kho từ HSK 3.0: 30 từ mỗi bài.</small></li>' +
       '<li><b>Giai đoạn 3 · HSK 5 (~9 tuần)</b><small>36 bài theo cùng nhịp 2 bài + 1 ngày luyện: tóm tắt & tự thuật, ngữ pháp theo bài, Sách bài tập, viết đoạn văn.</small></li>' +
-      '<li><b>Giai đoạn 4 · Luyện đề (~6 tuần)</b><small>2 đề HSK 5 mỗi tuần + chữa đề, đọc tính giờ, viết dạng đề, HSKK 30 phút/ngày.</small></li></ol>' +
-      '<p class="nho">Mỗi ngày 4–6 trạm: học mới → luyện → 🔁 ôn cuối ngày (từ mới đến hạn, câu sai, ôn cách quãng – không có gì thì tự bỏ qua). Cuối ngày có ⭐ tùy chọn: nghe chép, dịch ngược. Cuối tuần: 🐉 thử thách trùm 5 kỹ năng + 📊 báo cáo tuần; 2 tuần một lần có mini test; 4 tuần một lần 🧩 ôn tổng ngữ pháp từ đầu. Ngữ pháp còn được ôn cách quãng sau 1 · 3 · 7 · 14 · 30 · 60 · 120 ngày.</p>' +
+      '<li><b>Giai đoạn 4 · Luyện đề (~6 tuần)</b><small>2 đề HSK 5 mỗi tuần + chữa đề, đọc tính giờ, viết dạng đề.</small></li></ol>' +
+      '<p class="nho">Hàng ngày đều có 🎙️ <b>Quay là nói</b> (20–30 phút: 4 ngày topic đời thường + 2 ngày/tuần luyện HSKK) và 🖌️ <b>Luyện Viết Chữ Hán</b> (1 ải/ngày, đồng bộ ⭐ Từ khó) + 🔁 <b>Ôn cuối ngày</b>. Cuối tuần: 🐉 thử thách trùm 5 kỹ năng + 📊 báo cáo tuần; 2 tuần có mini test; 4 tuần 🧩 ôn tổng ngữ pháp.</p>' +
       '<div class="chon">' +
       '<label>Bắt đầu từ <select id="capDau"><option value="3" selected>Giai đoạn 1 · HSK 3 (đầy đủ)</option><option value="4">Giai đoạn 2 · HSK 4 (đã vững HSK 3)</option><option value="5">Giai đoạn 3 · HSK 5 (đã vững HSK 4)</option></select></label>' +
       '<label>Ngày bắt đầu <input type="date" id="ngayBd" value="' + iso(homNay) + '"></label>' +
@@ -530,11 +570,11 @@
   // Loại trạm → màu thẻ
   function loaiTram(v) {
     var k = String(v.id).split(':').pop();
-    if (v.noi) return 'noi';
-    if (v.viet) return 'viet';
+    if (v.noi || k === 'qln') return 'noi';
+    if (v.viet || k === 'vietchu') return 'viet';
     if (v.onCuoi || k === 'sai' || k === 'xem' || k === 'yeu' || k === 'ontuan') return 'sai';
     if (v.ngoai) return 'ngoai';
-    if (k === 'khoa' || k === 'nghe') return 'nghe';
+    if (k === 'khoa' || k === 'nghe' || k === 'demso') return 'nghe';
     if (/^np:/.test(v.id) || k === 'gram' || k === 'np' || k === 'hoc' || k === 'npthang') return 'np';
     if (/dich|^cq/.test(k) || /^cq:/.test(v.id)) return 'dich';
     if (/tucu|^kho$|tu$|nham/.test(k)) return 'tu';

@@ -235,6 +235,9 @@ SETS.b.push(...run_(17,8,4),[49,50,51,52,53,54,65,66],[59,55,56,57,58,60,73,74],
 const OWN=true, VER='64d06c46';
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('qln-zh-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('qln-zh-'+k,JSON.stringify(v))}catch{}}};
 const S=Object.assign({lang:'zh',tab:'day',level:'b',task:{zh:'listen'},secs:60,py:false,slow:true,rec:true},mem.get('set',{})); delete S.style; delete S.kind;
+const _q=new URLSearchParams(location.search);
+if(['day','part','sets'].includes(_q.get('tab'))) S.tab=_q.get('tab');
+if(LV[_q.get('lv')]) S.level=_q.get('lv');
 /* log: đề vừa quay theo thứ tự */
 const log=mem.get('log',null)||Object.fromEntries(Object.entries(mem.get('seen',{})).map(([k,v])=>[k,v.slice(-20)])), done=mem.get('done',{});
 /* sổ đề đã luyện: {t,tv,s:{lang,tab,level,task},at: lúc nói xong gần nhất,runs:[{at,q,secs,ok}],note,noteAt,hard,hardAt} */
