@@ -558,12 +558,37 @@
   }
   var veSao = function (n, to) { return '<span class="sao' + (to ? ' to' : '') + '">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'co' : '') + '">★</i>'; }).join('') + '</span>'; };
   var DANH_HIEU = ['Kiến con', 'Kiến tập sự', 'Kiến thợ', 'Kiến chăm chỉ', 'Kiến chiến binh', 'Kiến đội trưởng', 'Kiến hiệp sĩ', 'Kiến tướng quân', 'Kiến đại tướng', 'Kiến vương'];
+  // Liên kết dữ liệu tiến độ từ 3 công cụ tích hợp: Quay là nói (qln-zh-hist), Luyện viết (kien_hsk3_duel_v1), Học đếm số (kien_highscores)
+  function duLieuCongCu() {
+    var qh = doc('qln-zh-hist', {}) || {}, qDe = 0, qLuot = 0, qNgay = {};
+    Object.keys(qh).forEach(function (id) {
+      var x = qh[id]; if (!x || typeof x !== 'object') return;
+      if (x.at) { qDe++; qNgay[ngayCuaTs(x.at)] = 1; }
+      (x.runs || []).forEach(function (r) { if (r && r.at) { qLuot++; qNgay[ngayCuaTs(r.at)] = 1; } });
+    });
+    var kv = doc('kien_hsk3_duel_v1', {}) || {};
+    var vChu = Object.keys(kv.masteredWords || {}).length;
+    var vAi = Object.keys(kv.packStars || {}).length;
+    var hs = doc('kien_highscores', {}) || {}, sGame = 0, sCao = 0;
+    Object.keys(hs).forEach(function (k) { var v = +hs[k] || 0; if (v > 0) { sGame++; if (v > sCao) sCao = v; } });
+    var dn = DA_NOP();
+    ['quay-la-noi/', 'kien-viet-hanyu/', 'kien-hoc-dem-so/'].forEach(function (k) { if (dn[k]) qNgay[ngayCuaTs(dn[k])] = 1; });
+    return {
+      qln: { de: qDe, luot: qLuot },
+      viet: { chu: vChu, ai: vAi, boss: kv.bossDefeats || 0 },
+      so: { game: sGame, cao: sCao },
+      ngay: qNgay
+    };
+  }
   function hoSo() {
-    var ds = dsNgay(), dn = DA_NOP(), xp = 0, sao = 0, xongNgay = 0, trum = 0, ngayHoc = {};
+    var ds = dsNgay(), dn = DA_NOP(), cc = duLieuCongCu(), xp = 0, sao = 0, xongNgay = 0, trum = 0, ngayHoc = {};
     ds.forEach(function (d) {
       d.viec.forEach(function (v) { var t = tsViec(v, dn); if (t) { xp += xpViec(v); ngayHoc[ngayCuaTs(t)] = 1; } });
       var s = saoNgay(d, dn); if (s) { sao += s; xongNgay++; xp += d.trum ? 100 : 30; if (d.trum) trum++; }
     });
+    // Cộng XP và ngày học từ các công cụ liên kết (Quay là nói, Luyện viết, Học đếm số)
+    xp += cc.qln.luot * 5 + cc.viet.chu * 2 + cc.viet.ai * 10 + cc.so.game * 10;
+    Object.keys(cc.ngay).forEach(function (k) { ngayHoc[k] = 1; });
     var cap = Math.floor(Math.sqrt(xp / 80)) + 1, xpCap = 80 * (cap - 1) * (cap - 1), xpSau = 80 * cap * cap;
     // Chuỗi ngày: số ngày liên tiếp (tính đến hôm nay / hôm qua) có làm ít nhất 1 trạm
     var chuoi = 0, n = new Date(); if (!ngayHoc[ngayCuaTs(n.getTime())]) n.setDate(n.getDate() - 1);
@@ -575,6 +600,8 @@
       ['🔥', 'Lửa 7 ngày', 'Học 7 ngày liên tiếp', chuoi >= 7],
       ['🐉', 'Hạ trùm', 'Vượt một màn trùm (ôn tổng / thi)', trum >= 1],
       ['✍️', 'Cây bút', 'Lưu 10 bài luyện viết', viet >= 10],
+      ['🎙️', 'Quay là nói', 'Luyện nói 10 đề HSKK', cc.qln.de >= 10],
+      ['🖌️', 'Thư pháp gia', 'Thuộc 50 chữ Hán trong Luyện viết', cc.viet.chu >= 50],
       ['🎯', 'Thiện xạ', 'Mini test đạt từ 80%', miniTot],
       ['⭐', '100 sao', 'Gom đủ 100 sao', sao >= 100],
       ['🔥', 'Lửa 30 ngày', 'Học 30 ngày liên tiếp', chuoi >= 30],
@@ -780,7 +807,8 @@
       var tb = Math.round(ks.reduce(function (a, k) { return a + KQ_CC[k].pt; }, 0) / ks.length);
       return 'Đã làm <b>' + ks.length + '</b> câu · trung bình <b>' + tb + '%</b>' + (ks.length >= 5 ? ' · ✅ đã hoàn thành' : ' · còn ' + (5 - ks.length) + ' câu nữa để hoàn thành');
     };
-    $('nd').innerHTML = '<section class="noi-trang"><div class="noi-dau"><span class="noi-ic">🎙️</span><div><small>MÀN ' + d.so + ' · ' + esc(moTaNgay(d)) + '</small><h1>' + esc(v.ten) + '</h1></div></div>' +
+    $('nd').innerHTML = '<section class="noi-trang"><div class="noi-dau"><span class="noi-ic">🎙️</span><div><small>MÀN ' + d.so + ' · ' + esc(moTaNgay(d)) + '</small><h1>' + esc(v.ten) + '</h1></div>' +
+      '<a class="nut phu nho" href="/kien-hoc-hanyu/khoa/quay-la-noi/" style="margin-left:auto;white-space:nowrap">🎙️ Quay là nói (HSKK) →</a></div>' +
       '<div class="noi-tab" id="noiTab"></div><div id="noiNd"><p class="trong">Đang tải bài khóa…</p></div></section>';
     var amThanh = null, henDung = null;
     function dungAm() { if (amThanh) { amThanh.pause(); } clearInterval(henDung); }
@@ -935,6 +963,12 @@
     }); });
     var tt = doc('kht_trum', {}); // điểm thử thách trùm cộng thêm vào đúng kỹ năng (chỉ tính các tuần trong ds)
     Object.keys(tt).forEach(function (k) { if (!trumIds[k]) return; var x = tt[k]; if (x.nghe) kq.nghe += x.nghe.d * 3; if (x.doc) kq.doc += x.doc.d * 3; });
+    if (!dsD) {
+      var cc = duLieuCongCu();
+      kq.noi += cc.qln.luot * 5;
+      kq.viet += cc.viet.chu * 2 + cc.viet.ai * 10;
+      kq.nghe += cc.so.game * 10;
+    }
     for (var k in kq) kq[k] = Math.round(kq[k]);
     return kq;
   }
@@ -1155,6 +1189,13 @@
     var tot = null;
     Object.keys(DA_MO).forEach(function (u) { if (!tot || DA_MO[u] > DA_MO[tot]) tot = u; });
     if (!tot) return null;
+    var congCuTen = {
+      'quay-la-noi': 'Quay là nói (HSKK)',
+      'kien-viet-hanyu': 'Luyện Viết Chữ Hán',
+      'kien-hoc-dem-so': 'Học Đếm Số Tiếng Trung'
+    };
+    var mc = tot.match(/^(?:\/kien-hoc-hanyu)?\/khoa\/(quay-la-noi|kien-viet-hanyu|kien-hoc-dem-so)\/?$/);
+    if (mc) return { url: '/kien-hoc-hanyu/khoa/' + mc[1] + '/', ten: congCuTen[mc[1]], zh: '' };
     var m = tot.match(/^(?:\/kien-hoc-hanyu)?\/khoa\/([^/]+)\/(.+)$/); if (!m) return null;
     var k = khoaId(m[1]), dd = decodeURIComponent(m[2]), b = (DM.BAI[m[1]] || []).filter(function (x) { return x.duongDan === dd; })[0];
     if (!k || !b) return null;
@@ -1169,7 +1210,10 @@
     return (m.id === 'kho' ? ks.length + ' kho' : ks.length + ' cấp') + ' · ' + n + (m.id === 'thi' ? ' đề' : ' bài');
   }
   function veCacMuc() {
-    var hn = ST ? ngayHienTai() : null, ds = ST ? dsNgay() : [], x = ST ? demXong(ds) : 0, gn = baiGanNhat();
+    var hn = ST ? ngayHienTai() : null, ds = ST ? dsNgay() : [], x = ST ? demXong(ds) : 0, gn = baiGanNhat(), cc = duLieuCongCu();
+    var soNoi = cc.qln.de || cc.qln.luot ? ('Đã luyện ' + cc.qln.de + ' đề · ' + cc.qln.luot + ' lượt nói →') : 'HSK 3–6 · HSKK →';
+    var soViet = cc.viet.chu || cc.viet.ai ? ('Đã thuộc ' + cc.viet.chu + ' chữ · ' + cc.viet.ai + '/224 ải →') : 'HSK 1–9 · 224 ải →';
+    var soDem = cc.so.game ? ('Đã chơi ' + cc.so.game + ' chế độ · Cao nhất ' + cc.so.cao + ' →') : 'Tiếng Trung · 6 game →';
     var html = '<section class="hoc-hero"><img src="/kien-hoc-hanyu/logo-kien.png" alt=""><div class="hh-chu"><small>你好！Chào bạn 👋</small><h1>Hôm nay học gì nào?</h1>' +
       (ST ? '<p>🗺️ Lộ trình: ' + (hn ? '<b>Ngày ' + hn.so + '</b> · ' + esc(hn.ten) : 'đã hoàn thành 🎉') + ' · xong ' + x + '/' + ds.length + ' ngày</p>' + thanh(ds.length ? x / ds.length * 100 : 0)
         : '<p>Chọn một mục bên dưới, hoặc để Lộ trình gợi ý xếp bài cho bạn từng ngày.</p>') + (ST ? (function () { var h = hoSo(); return '<div class="hh-chip"><span>🐜 Cấp ' + h.cap + ' · ' + esc(h.ten) + '</span><span>✨ ' + h.xp.toLocaleString('vi-VN') + ' XP</span><span>🔥 ' + h.chuoi + ' ngày</span><span>⭐ ' + h.sao + '</span></div>'; })() : '') +
@@ -1180,8 +1224,9 @@
       return '<a class="o-muc ' + (MAU_MUC[m.id] || '') + '" href="' + href + '"><span class="om-ic">' + esc(m.ic) + '</span><b>' + esc(m.ten) + '</b><small>' + esc(m.mota || '') + '</small><span class="om-so">' + esc(demMuc(m)) + ' →</span></a>';
     }).join('') +
       '<a class="o-muc m-on" href="#/on-tap"><span class="om-ic">🎮</span><b>Ôn tập</b><small>5 phút rảnh · từ vựng · ngữ pháp · theo bài · tổng hợp lỗi</small><span class="om-so">Ôn ngay →</span></a>' +
-      '<a class="o-muc m-viet" href="/kien-hoc-hanyu/khoa/kien-viet-hanyu/"><span class="om-ic">🖌️</span><b>Luyện Viết Chữ Hán</b><small>Thư Pháp Chiến Ký HSK 3.0 · rèn nét chữ Hán, chinh phục 7 Đại Boss HSK 1–9</small><span class="om-so">HSK 1–9 · 224 ải →</span></a>' +
-      '<a class="o-muc m-so" href="/kien-hoc-hanyu/khoa/kien-hoc-dem-so/"><span class="om-ic">🔢</span><b>Học Đếm Số</b><small>Số đếm 0 → chục tỷ, ngày giờ, giá tiền, số âm, % &amp; 6 game phản xạ tiếng Trung</small><span class="om-so">Tiếng Trung · 6 game →</span></a>' +
+      '<a class="o-muc m-noi" href="/kien-hoc-hanyu/khoa/quay-la-noi/"><span class="om-ic">🎙️</span><b>Quay là nói (HSKK)</b><small>Quay đề nói tiếng Trung ngẫu nhiên · đếm giờ, ghi âm, bài mẫu &amp; bộ đề HSKK Sơ–Trung–Cao</small><span class="om-so">' + esc(soNoi) + '</span></a>' +
+      '<a class="o-muc m-viet" href="/kien-hoc-hanyu/khoa/kien-viet-hanyu/"><span class="om-ic">🖌️</span><b>Luyện Viết Chữ Hán</b><small>Thư Pháp Chiến Ký HSK 3.0 · rèn nét chữ Hán, đồng bộ ⭐ Từ khó &amp; chinh phục 7 Đại Boss</small><span class="om-so">' + esc(soViet) + '</span></a>' +
+      '<a class="o-muc m-so" href="/kien-hoc-hanyu/khoa/kien-hoc-dem-so/"><span class="om-ic">🔢</span><b>Học Đếm Số</b><small>Số đếm 0 → chục tỷ, ngày giờ, giá tiền, số âm, % &amp; 6 game phản xạ tiếng Trung</small><span class="om-so">' + esc(soDem) + '</span></a>' +
       '</div>';
     html += '<h2 class="hoc-tieu">🎯 Học theo cấp HSK</h2><div class="luoi-cap">' + [1, 2, 3, 4, 5, 6].map(function (c) {
       var sgk = DM.KHOA.filter(function (k) { return k.muc === 'sgk' && k.cap === c; })[0], n = sgk ? (DM.BAI[sgk.id] || []).length : 0, da = sgk ? daMoCua(sgk.id) : 0;
@@ -1233,6 +1278,7 @@
     };
     var o = [];
     if (capChon === 'khac') {
+      o.push(the('🎙️', 'Quay là nói tiếng Trung · HSKK', 'Quay đề nói ngẫu nhiên, đếm giờ, ghi âm, bài mẫu & bộ đề HSKK Sơ–Trung–Cao', '/kien-hoc-hanyu/khoa/quay-la-noi/', 'Vào luyện nói →'));
       o.push(the('🖌️', 'Luyện Viết Chữ Hán · Thư Pháp Chiến Ký', 'Rèn bút lông chuẩn nét HSK 1–9 chuẩn 3.0 · 10.969 từ · 224 ải', '/kien-hoc-hanyu/khoa/kien-viet-hanyu/', 'Vào luyện →'));
       o.push(the('🔢', 'Học Đếm Số Tiếng Trung', 'Số đếm 0 → chục tỷ, ngày giờ, giá tiền, số âm, % & 6 game phản xạ', '/kien-hoc-hanyu/khoa/kien-hoc-dem-so/', 'Vào học →'));
       var k = khoaId('luyen-dich'); if (k && k.coSan) o.push(the('🔤', 'Luyện dịch', 'Dịch Việt ⇄ Trung HSK 1–6, máy chấm từng câu', '/kien-hoc-hanyu/khoa/luyen-dich/', 'Vào học →'));
@@ -1254,6 +1300,10 @@
       });
       var kho = (DM.BAI['kho-chu-tu'] || []).filter(function (b) { return b.so === c; })[0];
       if (kho) o.push(the('🗂️', 'Chữ & Từ HSK ' + c, kho.ten, urlKhoa('kho-chu-tu', kho.duongDan), 'Mở →'));
+      if (c >= 3) {
+        var capHskk = c === 3 ? 'Sơ cấp (HSK 3)' : c === 4 ? 'Trung cấp (HSK 4)' : 'Cao cấp (HSK 5–6)';
+        o.push(the('🎙️', 'Quay là nói · HSKK ' + capHskk, 'Quay đề nói ngẫu nhiên, ghi âm & bài mẫu theo chuẩn HSKK', '/kien-hoc-hanyu/khoa/quay-la-noi/', 'Luyện nói →'));
+      }
       DM.KHOA.filter(function (k) { return k.cap === c && k.muc === 'thi'; }).forEach(function (k) {
         o.push(k.coSan ? the('🏁', 'Đề thi thử HSK ' + c + ' (' + k.ban + ')', k.moTa || 'Thi như thi máy, tính giờ', '#/khoa/' + k.id, (DM.BAI[k.id] || []).length + ' đề →')
           : '<div class="the-khoa tat"><span class="ic-nho">🏁</span><b>Đề thi thử HSK ' + c + '</b><span class="so">Đang cập nhật</span></div>');

@@ -1386,6 +1386,7 @@
           </div>
         </div>
         <div style="display:flex; gap:8px;">
+          <a href="/kien-hoc-hanyu/" class="icon-btn" title="Về trang chủ Kiến Học Tập" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:18px;">🏠</a>
           <button class="icon-btn" id="btn-global-search" title="Tra cứu 10.969 từ vựng">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
@@ -1973,8 +1974,38 @@
         } catch { return def; }
       }
       let state = loadState();
+      function syncKhtTuKho() {
+        try {
+          const KK = 'kht_ot_tu_kho';
+          let ds = [];
+          try { ds = JSON.parse(localStorage.getItem(KK) || '[]') || []; } catch {}
+          const co = new Set(ds.map(x => x && x.zh));
+          let changed = false;
+          const now = Date.now();
+          const need = new Set(Object.keys(state.pinned || {}));
+          for (const [w, info] of Object.entries(state.srs || {})) {
+            if (info && ((info.lapses || 0) >= 1 || info.box === 0)) need.add(w);
+          }
+          need.forEach(w => {
+            if (!co.has(w) && wordByKey[w]) {
+              const wd = wordByKey[w];
+              ds.unshift({ zh: wd.w, py: wd.p || '', vi: wd.m || '', luc: now });
+              co.add(w);
+              changed = true;
+            }
+          });
+          if (changed) localStorage.setItem(KK, JSON.stringify(ds.slice(0, 500)));
+        } catch {}
+      }
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        if (typeof wordByKey !== 'undefined') syncKhtTuKho();
+        try {
+          const now = Date.now();
+          const dn = JSON.parse(localStorage.getItem('kht_da_nop') || '{}');
+          dn['kien-viet-hanyu/'] = now;
+          localStorage.setItem('kht_da_nop', JSON.stringify(dn));
+        } catch {}
       }
 
       // Build flat word index & lookup map
@@ -1989,6 +2020,22 @@
           });
         });
       });
+
+      // Pull ⭐ Từ khó from Kiến Học Tập into pinned writing review list
+      try {
+        const khtKho = JSON.parse(localStorage.getItem('kht_ot_tu_kho') || '[]') || [];
+        let pulled = false;
+        khtKho.forEach(item => {
+          const w = item && item.zh;
+          if (w && wordByKey[w] && !state.pinned[w] && !state.masteredWords[w]) {
+            state.pinned[w] = true;
+            pulled = true;
+          }
+        });
+        if (pulled) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        }
+      } catch {}
 
       // Single source of truth for BOTH "📌 Cần ôn" (in every Ải) AND "⚔️ Tái Đấu Chiêu Quên" (on Home)
       function getWordReviewInfo(w, now = Date.now()) {

@@ -71,7 +71,7 @@
     var st = docJ(KHOA, {});
     $('dbHop').innerHTML = '<b>☁️ ĐỒNG BỘ TIẾN ĐỘ</b>' +
       (!URL_SHEET ? '<p>Chưa gắn Google Sheet nên tiến độ chỉ nằm trong trình duyệt này. Làm BƯỚC 1 trong HUONG-DAN.txt rồi dán địa chỉ vào cau-hinh.json.</p>'
-        : '<p>' + (st.luc ? 'Lưu gần nhất: <b>' + gio(st.luc) + '</b>' : 'Chưa lưu lần nào trên máy này.') + '<br><small>Tự lưu khi có thay đổi (cách nhau ≥ 3 phút). Bản lưu nằm trên Google Drive của bạn.</small></p>' +
+        : '<p>' + (st.luc ? 'Lưu gần nhất: <b>' + gio(st.luc) + '</b>' : 'Chưa lưu lần nào trên máy này.') + '<br><small>Tự lưu khi có thay đổi (cách nhau ≥ 3 phút). Đồng bộ toàn bộ: Lộ trình · Ôn tập · Luyện viết · Quay là nói · Học đếm số.</small></p>' +
           '<button type="button" class="nut nho" id="dbLuu">☁️ Lưu lên ngay</button>' +
           '<button type="button" class="nut phu nho" id="dbTai">⬇️ Tải tiến độ về máy này</button>') +
       (tb ? '<p class="db-tb">' + tb + '</p>' : '');

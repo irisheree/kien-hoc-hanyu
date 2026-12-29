@@ -829,6 +829,15 @@ function finishGame(reasonTitle) {
     state.highScores[key] = g.score;
     localStorage.setItem("kien_highscores", JSON.stringify(state.highScores));
   }
+  try {
+    const now = Date.now();
+    const dn = JSON.parse(localStorage.getItem("kht_da_nop") || "{}");
+    dn["kien-hoc-dem-so/"] = now;
+    localStorage.setItem("kht_da_nop", JSON.stringify(dn));
+    const dm = JSON.parse(localStorage.getItem("kht_da_mo") || "{}");
+    dm["/kien-hoc-hanyu/khoa/kien-hoc-dem-so/"] = now;
+    localStorage.setItem("kht_da_mo", JSON.stringify(dm));
+  } catch (e) {}
   updateTopScores();
 
   const acc = g.total > 0 ? Math.round((g.correct / g.total) * 100) : 0;
