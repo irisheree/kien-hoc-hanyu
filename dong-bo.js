@@ -5,7 +5,7 @@
 // Lưu MỌI khóa localStorage của trang (lộ trình, XP, câu sai, từ ⭐, bài viết, tiến độ trong từng bài…).
 (function () {
   var URL_SHEET = window.KHT_SHEET_URL || '';
-  var KHOA = 'kht_dong_bo', BO_QUA = [KHOA], GIOI_HAN = 2e6; // mục > 2 triệu ký tự (thường là ghi âm) không đồng bộ
+  var KHOA = 'kht_dong_bo', BO_QUA = [KHOA, 'kht_unlock_v1'], GIOI_HAN = 2e6; // mục > 2 triệu ký tự (thường là ghi âm) không đồng bộ
   var $ = function (id) { return document.getElementById(id); };
   var docJ = function (k, md) { try { return JSON.parse(localStorage.getItem(k)) || md; } catch (e) { return md; } };
   var ghiJ = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
