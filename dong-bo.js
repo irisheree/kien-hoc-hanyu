@@ -25,13 +25,21 @@
   }
   function vanTay(du) { var s = JSON.stringify(du), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h + ':' + s.length; }
 
+  var dangLuu = false;
   function luu(lyDo, xong) {
     if (!URL_SHEET) { if (xong) xong(false, 'Chưa gắn Google Sheet (cau-hinh.json → sheetUrl).'); return; }
+    if (dangLuu) { if (xong) xong(false, 'Đang đồng bộ, chờ một chút…'); return; }
+    dangLuu = true;
     var du = thuThap(), van = vanTay(du), luc = new Date().toISOString();
-    fetch(URL_SHEET, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ loai: 'tien-do', luc: luc, may: tenMay(), ghiChu: lyDo || '', du: du }) })
-      .then(function () { ghiJ(KHOA, { luc: Date.now(), van: van }); veNut(); if (xong) xong(true); })
-      .catch(function () { if (xong) xong(false, 'Không gửi được – kiểm tra mạng rồi thử lại.'); });
+    lay(function (cu, loi) {
+      if (!cu && loi) { dangLuu = false; if (xong) xong(false, 'Không kết nối được Drive để gộp dữ liệu — chưa ghi đè.'); return; }
+      var gop = (cu && cu.co && cu.du && typeof cu.du === 'object') ? Object.assign({}, cu.du) : {};
+      Object.keys(du).forEach(function (k) { gop[k] = du[k]; });
+      fetch(URL_SHEET, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ loai: 'tien-do', luc: luc, may: tenMay(), ghiChu: lyDo || '', du: gop }) })
+        .then(function () { dangLuu = false; ghiJ(KHOA, { luc: Date.now(), van: van }); veNut(); if (xong) xong(true); })
+        .catch(function () { dangLuu = false; if (xong) xong(false, 'Không gửi được – kiểm tra mạng rồi thử lại.'); });
+    });
   }
   function tuLuu() {
     if (!URL_SHEET) return;
